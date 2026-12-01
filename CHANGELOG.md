@@ -3,6 +3,23 @@
 All notable changes to this project are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-01
+
+### Added
+
+- The repository map now shows the `evals/` harness, drawn into the stored isodia project at
+  revision 12 with `edit_diagram` so every other tile stayed where it was. Only the repository map
+  changed; the audit path, docs tree and evidence chain re-rendered byte-identical.
+- `docs/diagrams/README.md` names the commit the pictures describe, so a reader can see how far the
+  tree has moved since the render, and its regeneration section now prescribes `edit_diagram` with
+  `add_item` plus `connect` and `export_project standalone:false` instead of the REST export, which
+  embeds icon artwork.
+
+### Changed
+
+- `docs/walkthrough/omp-diataxis-jevify-onboarding-v1.json` was re-prepared from the updated model,
+  so the published tour carries the same four views and seven steps with the `evals/` node present.
+
 ## [0.3.1] - 2026-12-01
 
 ### Fixed
@@ -94,6 +111,7 @@ All notable changes to this project are recorded here. Versions follow
   [keithpatton/diataxis-agent-skill](https://github.com/keithpatton/diataxis-agent-skill) at
   `5b095a5e`.
 
+[0.3.2]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.1.1...v0.2.0

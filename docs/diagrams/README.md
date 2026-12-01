@@ -2,7 +2,7 @@
 
 Four isometric views of the repository, rendered with
 [isodia](https://github.com/ericjuta/isodia-mcp). They were introduced in `v0.2.0` with this
-documentation set; the refresh after `v0.3.1` added the `evals/` harness to the repository map. The
+documentation set, and `v0.3.2` added the `evals/` harness to the repository map. The
 pictures describe the tree as of `e535df9` on `main`. The package layout is the part most likely to
 move first, so the repository map goes stale first.
 
