@@ -13,9 +13,21 @@ contradictory no matter how confident it sounds.
 
 The plugin treats that as a deterministically checkable fact. `dj.compass_consistency` re-derives
 the required quadrant from the two axes and escalates any row that names a different one, along with
-rows that are low-confidence, errored, `mixed_mode` or of unknown provenance. A verdict that survives
+rows that are low-confidence, errored, `mixed_mode` or of unknown provenance. A finding that survives
 that check has earned more trust than a bare label, and even then it is a claim to verify, not a
 conclusion to act on.
+
+## What a confidence number is not
+
+The confidence on a row is the judge's own probability for the label it just picked. It is not a
+calibrated accuracy figure, and nothing in this repository measures whether a quadrant label is
+correct: there is no labelled corpus, no scoring run, and no threshold that turns a probability into
+a quality claim. The properties this repo does measure are the deterministic ones: source hashes,
+line spans, coverage of the set, and the frozen state digests that bind a row to its input.
+
+So report findings with the evidence that supports them, the span a reader can open and the signal
+they can check. Never present a confidence number as if it were accuracy, and never sort documents
+by it as though the order meant quality.
 
 ## Freezing makes comparisons mean something
 
@@ -50,7 +62,7 @@ you it does not fit this material at this granularity.
 Each run returns rows carrying a receipt: how many units, how many errored, which model served the
 answers, what the batch cost, and the question hash. Each state carries a digest, and each unit
 carries a SHA-256 of its source file and its exact line span. Together those let a reader ask
-whether the verdict they are looking at came from the text in front of them, under the rubric they
+whether the finding they are looking at came from the text in front of them, under the rubric they
 think was used, without re-running anything.
 
 When a real host cannot supply a judge at all, `jv.adopt` binds answers produced elsewhere to the
@@ -59,7 +71,7 @@ is true — instead of inventing a run that did not happen.
 
 ## Confirmation is not authorisation
 
-The review inbox is where a model verdict becomes a recorded decision. An agent that has read the
+The review inbox is where a model finding becomes a recorded decision. An agent that has read the
 full source span can mark the finding `confirmed`, `overturned` or `unresolved`, citing the exact
 range. This is valuable: it separates "the rubric flagged this" from "a person looked and agreed".
 

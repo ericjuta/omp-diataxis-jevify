@@ -1,6 +1,6 @@
 # Your first Diátaxis audit
 
-In this tutorial we will audit a small documentation folder, read the verdicts, and confirm one
+In this tutorial we will audit a small documentation folder, read the findings, and confirm one
 in the source. You do not need to know Diátaxis beforehand, and you will not change any file.
 Expect it to take about ten minutes.
 
@@ -9,7 +9,7 @@ stop here and follow [Install in Oh My Pi](../how-to/install-in-omp.md), then co
 
 ## What you will end up with
 
-A quadrant verdict for each document, a count of what is missing from the set, and one flagged
+A quadrant finding for each document, a count of what is missing from the set, and one flagged
 document recorded in a review inbox with your own decision on it.
 
 ## 1. Make a folder to audit
@@ -90,7 +90,11 @@ The consistency list should be empty for these two. The summary shows `tutorial`
 `explanation` as `missing_quadrants` — the set has no lesson and no reasoning page, which is a
 property of the folder, not a fault in either file.
 
-## 6. Confirm one verdict in the source
+Every row is a finding to confirm against the source, not a graded answer. The confidence value is
+the judge's own probability for its label; `min_confidence` only sets how much uncertainty is
+escalated for a human to read, so raising it flags more rows rather than making labels more correct.
+
+## 6. Confirm one finding in the source
 
 Add a third file that deliberately mixes modes:
 
@@ -130,7 +134,7 @@ with an explicit instruction.
 ## What you did
 
 You inventoried a folder, settled nothing by guesswork, judged under a frozen rubric, read the
-verdicts, checked the set for balance, and confirmed one finding against the source. That is the
+findings, checked the set for balance, and confirmed one against the source. That is the
 whole audit shape; the rest of the reference expands each step.
 
 Next: [Audit a docs folder](../how-to/audit-a-docs-folder.md) for a real repository, or

@@ -33,7 +33,7 @@ seven how-to guides, three reference pages, one explanation, plus the diagrams a
 
 ![Evidence chain: source hashes, extraction manifest, rendered states, run rows, flags, review inbox, adjudication](evidence-chain.png)
 
-Every verdict can be traced back: file SHA-256 and unit spans → extraction manifest → rendered states →
+Every finding can be traced back: file SHA-256 and unit spans → extraction manifest → rendered states →
 run rows with a receipt → flags → frozen excerpts in the inbox → a recorded decision. The dotted edge is
 the point of the design — the chain ends at "no edit authority", not at a rewrite.
 

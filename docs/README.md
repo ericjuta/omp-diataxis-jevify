@@ -5,11 +5,12 @@ Find the page that matches what you are doing.
 | I want to… | Read |
 |---|---|
 | Learn the tool by doing one audit | [Your first Diátaxis audit](tutorial/first-audit.md) |
+| Check docs against the code they describe | [Check docs for drift](how-to/check-docs-for-drift.md) |
+| Audit someone's docs folder, including the quadrants it is missing | [Audit a docs folder](how-to/audit-a-docs-folder.md) |
+| Split one document that mixes quadrants | [Split a mixed-mode document](how-to/split-a-mixed-mode-document.md) |
+| Know what has actually been measured | [What has actually been measured](../evals/README.md) |
 | Install the plugin in Oh My Pi | [Install in Oh My Pi](how-to/install-in-omp.md) |
 | Use the skills from Claude Code, Codex or Cursor | [Install for other agents](how-to/install-for-other-agents.md) |
-| Audit someone's docs folder | [Audit a docs folder](how-to/audit-a-docs-folder.md) |
-| Split one document that mixes quadrants | [Split a mixed-mode document](how-to/split-a-mixed-mode-document.md) |
-| Check docs against the code they describe | [Check docs for drift](how-to/check-docs-for-drift.md) |
 | Run the tests or cut a release | [Run the tests and cut a release](how-to/run-tests-and-cut-a-release.md) |
 | Look up a helper function or rubric label | [Helper API](reference/helper.md), [Rubrics](reference/rubrics.md) |
 | Know what is in the package | [Package layout](reference/package-layout.md) |
@@ -37,6 +38,10 @@ The set follows the framework the skill enforces:
 - **How-to guides** — task-shaped directions for someone who already knows what they want.
 - **Reference** — lookup material: helper signatures, rubric questions and labels, file layout.
 - **Explanation** — the reasoning behind the method.
+
+The four-quadrant organisation describes how these documents are written. It is not a quality score
+for the set: a tidy quadrant split says nothing about whether the claims still match the code, or
+whether a quadrant a reader needs is missing.
 
 Files under `skills/diataxis/` and `vendor/diataxis-agent-skill/` are an unmodified upstream
 copy; send changes there to the upstream repository instead.

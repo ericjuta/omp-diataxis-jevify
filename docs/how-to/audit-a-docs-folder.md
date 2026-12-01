@@ -1,6 +1,6 @@
 # Audit a docs folder
 
-This guide runs a full Diátaxis audit over a documentation set and produces verdicts you can act
+This guide runs a full Diátaxis audit over a documentation set and produces findings you can act
 on. It assumes you have used the helper at least once; the
 [tutorial](../tutorial/first-audit.md) covers the mechanics.
 
@@ -10,7 +10,7 @@ rows will not combine.
 
 ## Decide the scope
 
-Pick the files before you look at any verdict:
+Pick the files before you look at any finding:
 
 ```python
 units = dj.doc_units(".", globs=["docs/**/*.md", "README.md"], granularity="document")
@@ -77,6 +77,10 @@ print(dj.audit_summary(rows))
 `mixed_mode`, `insufficient` and unknown provenance. `audit_summary` keeps those keys in
 `unresolved_keys` and reports `missing_quadrants` and `imbalances` over pure rows only. Neither is
 a compliance statement until you have read the flagged spans.
+
+Both checks accept `min_confidence`. Treat it as an escalation knob for uncertainty, not a quality
+score: raising it sends more rows to a human. Each row is a finding to confirm against the source,
+and the confidence it carries is the judge's own probability for its label.
 
 ## Record decisions
 

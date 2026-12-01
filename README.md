@@ -6,8 +6,31 @@ doc-to-code drift review. It ships two skills, `omp-diataxis-jevify` (built on
 [ericjuta/omp-jevify](https://github.com/ericjuta/omp-jevify)) and the vendored `diataxis` from
 [keithpatton/diataxis-agent-skill](https://github.com/keithpatton/diataxis-agent-skill).
 
-A score describes a document; it never authorises an edit. Every summary and review record from the
-helper reports `grants_authority: False`.
+## What it checks against ground truth
+
+Two questions have answers outside the prose, so start with them.
+
+- **Drift.** `dj.doc_drift_rubric` pairs each documentation claim with the code or contract span that
+  decides it, and returns `supported`, `contradicted`, `stale` or `insufficient` at one snapshot.
+  Record the commit the check ran against alongside the finding.
+- **Coverage.** `audit_summary()['missing_quadrants']` names the quadrants no document in the
+  set occupies. A docs folder with no explanation page, or no reference at all, is a gap you can see
+  without reading every file.
+
+Both have runnable procedures: [Check docs for drift](docs/how-to/check-docs-for-drift.md) and
+[Audit a docs folder](docs/how-to/audit-a-docs-folder.md).
+
+## Quadrant classification is a lint
+
+Which quadrant a document belongs to is a lint over prose: cheap to rerun, useful as a first pass,
+and a statement about how the page is written. The usual cause of doc rot is blending, one page
+that teaches and directs and specifies at once, so no reader can tell which job it serves. The lint
+names that mixture and points at the span.
+
+A pure document set is not automatically a good one. Four tidy quadrants can still describe software
+that changed last week; that is what drift and coverage are for. And a lint finding is not
+authority: a score describes a document, it never authorises an edit. Every summary and review record
+from the helper reports `grants_authority: False`.
 
 ## Install
 
@@ -30,6 +53,7 @@ Start at **[docs/README.md](docs/README.md)**. It routes by job:
 | Understand the method | [docs/explanation/method-first.md](docs/explanation/method-first.md) |
 | See the repository as a picture | [docs/diagrams/](docs/diagrams/) |
 | Take the guided tour | [docs/walkthrough/](docs/walkthrough/) |
+| What has actually been measured | [evals/README.md](evals/README.md) |
 
 ## Tests
 

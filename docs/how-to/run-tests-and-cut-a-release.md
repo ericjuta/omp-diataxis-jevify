@@ -9,10 +9,10 @@ the package, and produces a tagged release.
 python3 -m unittest discover -s tests -v
 ```
 
-Requires Python 3.10 or newer; there is nothing to install. CI runs the same command on 3.10 and
-3.14 on Linux and 3.14 on macOS, then compiles the skill modules, installs with `setup.sh` into a
-scratch directory, and packs the npm package to check both skills, both licences and the `omp`
-field are present.
+Requires Python 3.10 or newer; there is nothing to install. CI runs the same command on Python 3.10
+and 3.14 on Linux, then compiles the skill modules, installs with `setup.sh` into a scratch
+directory, and packs the npm package to check both skills, both licences and the `omp` field are
+present.
 
 ## Change the vendored files? Do not
 
