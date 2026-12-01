@@ -1,5 +1,5 @@
 ---
-name: diataxis-jevify
+name: omp-diataxis-jevify
 description: "Diátaxis rubric-first documentation classification, doc-set auditing, anti-pattern detection, mixed-mode split planning, and doc-to-contract drift review built on omp-jevify (jv) and vendoring keithpatton/diataxis-agent-skill. Enforces quadrant purity across tutorials, how-to guides, reference, and explanation with deterministic pre-checks, frozen rubrics, source-bound review inboxes, and refusal-as-success. Use when auditing a docs folder, classifying docs by Diátaxis quadrant, restructuring mixed-mode docs, checking documentation drift against code, or gating new doc generation."
 license: CC-BY-SA-4.0
 metadata:
@@ -67,14 +67,14 @@ Loading this skill never requires invoking a batch judge:
 In Oh My Pi (its own eval cell):
 
 ```python
-%load skill://diataxis-jevify/diataxis_jevify.py
+%load skill://omp-diataxis-jevify/diataxis_jevify.py
 ```
 
 In Perplexity Computer, Claude Code, Codex, or plain Python:
 
 ```python
 import sys
-sys.path.insert(0, "/path/to/omp-diataxis-jevify/skills/diataxis-jevify")
+sys.path.insert(0, "/path/to/omp-diataxis-jevify/skills/omp-diataxis-jevify")
 import diataxis_jevify as dj
 jv = dj.jv
 ```

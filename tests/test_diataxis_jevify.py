@@ -1,4 +1,4 @@
-"""Offline verification suite for diataxis-jevify and vendored diataxis-agent-skill."""
+"""Offline verification suite for omp-diataxis-jevify and vendored diataxis-agent-skill."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = REPO_ROOT / "skills" / "diataxis-jevify"
+SKILL_DIR = REPO_ROOT / "skills" / "omp-diataxis-jevify"
 VENDOR_DIR = REPO_ROOT / "vendor" / "diataxis-agent-skill"
 
 if str(SKILL_DIR) not in sys.path:

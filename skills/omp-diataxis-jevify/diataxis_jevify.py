@@ -7,7 +7,7 @@ Diátaxis framework at https://diataxis.fr), Compass axis-consistency checking,
 doc-set balance reporting, and durable source-bound review inbox wiring via
 omp-jevify's `jv` harness.
 
-Works both via `%load skill://diataxis-jevify/diataxis_jevify.py` (Oh My Pi)
+Works both via `%load skill://omp-diataxis-jevify/diataxis_jevify.py` (Oh My Pi)
 and direct Python import (`import diataxis_jevify as dj`).
 """
 

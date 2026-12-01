@@ -9,10 +9,10 @@ unchanged.
 
 | Path | Role | Upstream & License |
 |---|---|---|
-| `skills/diataxis-jevify/` | Diátaxis rubric-first Jevify skill (`SKILL.md`, `reference.md`, `diataxis_jevify.py`, vendored `jevify.py`/`evidence.py`/`workflows.py`, and vendored Diátaxis references) | Derived from `ericjuta/omp-jevify` (`eba98d78`, MIT) + `keithpatton/diataxis-agent-skill` (`5b095a5e`, CC-BY-SA-4.0) |
+| `skills/omp-diataxis-jevify/` | Diátaxis rubric-first Jevify skill (`SKILL.md`, `reference.md`, `diataxis_jevify.py`, vendored `jevify.py`/`evidence.py`/`workflows.py`, and vendored Diátaxis references) | Derived from `ericjuta/omp-jevify` (`eba98d78`, MIT) + `keithpatton/diataxis-agent-skill` (`5b095a5e`, CC-BY-SA-4.0) |
 | `vendor/diataxis-agent-skill/` | Unmodified vendored copy of `keithpatton/diataxis-agent-skill` (`diataxis/SKILL.md`, `diataxis/references/*.md`, `LICENSE`, `CITATION.cff`, `README.md`) | `https://github.com/keithpatton/diataxis-agent-skill` @ `5b095a5e7aebe77ce4af855809123e12d92b9efd` (CC-BY-SA-4.0) |
 | `tests/test_diataxis_jevify.py` | Offline verification suite covering inventory, fence-aware section splitting, deterministic signals, all 5 frozen rubrics, Compass consistency checks, doc-set balance reporting, durable review inbox drift, and vendor integrity | MIT |
-| `setup.sh` | Idempotent installer copying both `diataxis-jevify` and vendored `diataxis` into `~/.agents/skills/` (or a target directory) and running the test suite | MIT |
+| `setup.sh` | Idempotent installer copying both `omp-diataxis-jevify` and vendored `diataxis` into `~/.agents/skills/` (or a target directory) and running the test suite | MIT |
 
 ## Quick install
 

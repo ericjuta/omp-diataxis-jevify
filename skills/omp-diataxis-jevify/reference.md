@@ -137,7 +137,7 @@ Before authoring new documentation from an ambiguous or broad prompt, apply
 
 ## Runtime notes (Oh My Pi vs Perplexity Computer / Claude Code / Codex)
 
-- **Oh My Pi:** Supports `%load skill://diataxis-jevify/diataxis_jevify.py`, native
+- **Oh My Pi:** Supports `%load skill://omp-diataxis-jevify/diataxis_jevify.py`, native
   `jv.run` / `judge_batch()`, and `jv.adopt` if OMP's `jevify-notice` fires.
 - **Perplexity Computer / Claude Code / Codex:** Import `diataxis_jevify.py` directly from
   Python for zero-dependency deterministic inventory, signal extraction, Compass validation,
