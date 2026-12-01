@@ -73,8 +73,33 @@ Each returns a question mapping suitable for `jv.freeze`, `jv.policy` and `jv.ru
 | `dj.compass_consistency(rows, *, min_confidence=0.7)` | list of `{id, reasons, quadrant, expected_quadrant}` for contradictions, errors, low confidence, `mixed`/`insufficient`, `mixed_mode`, unknown provenance |
 | `dj.audit_summary(rows, *, min_confidence=0.7)` | `total_rows`, `quadrants`, `other`, `missing_quadrants`, `imbalances`, `violations`, `compass_contradictions`, `unresolved_keys`, `grants_authority` |
 | `dj.open_review_inbox(review_dir, manifest, rows, *, Q, policy, question, root=None, keys=None, claim_fn=None)` | create or reopen a durable `jv.review_queue` bound to the frozen spans |
+| `dj.export_adjudications(review_dir, out_path, *, Q, root=None)` | write one sorted JSON ledger of a review's recorded decisions |
+| `dj.adjudications_status(path, *, Q, root=None)` | read that ledger and report which entries are still current |
 
 Both `audit_summary` and every review status report `grants_authority: False`.
+
+### Adjudication ledgers
+
+`export_adjudications` turns the decisions sitting in a review inbox into one durable JSON document
+so they outlive the queue. Each entry records the review item, its unit, the current decision
+(`confirmed`, `overturned` or `unresolved`), the fingerprint the decision was made against, every
+source range the decision cited, and the rubric qhash. The review block mirrors what
+`jv.review_status` reports: `settled`, `complete`, `stale`, `drift` and the policy and manifest
+digests. The function raises `ValueError` when the review drifted from the current rubric or policy,
+and when no item has a decision yet; it never writes a file in either case.
+
+`adjudications_status` re-reads a ledger and re-hashes each cited source range. An entry expires
+when the rubric changed (`stale_rubric`), when it was already stale at export (`stale_source`,
+`stale_evidence` or the reported drift reason), or when a source it cited was edited or removed
+since export (`stale_source`). Expiry is therefore driven by the source text the decision quoted:
+change the document and the decision that relied on it stops counting. The result reports
+`current`, `expired`, `undecided`, matching `counts`, and `settled`, which is true only when nothing
+expired and the review was settled.
+
+Neither call grants edit authority. A ledger records what a reviewer decided about a document span;
+it says nothing about permission to edit that span, and `grants_authority` is always `False` in both
+the ledger and the status. `adjudications_status` refuses a ledger that claims otherwise or whose
+entries do not match the review identity it was written under.
 
 ## Harness calls used in the guides
 

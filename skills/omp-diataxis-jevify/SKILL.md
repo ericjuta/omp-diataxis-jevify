@@ -122,7 +122,7 @@ Pre-built rubrics in `diataxis_jevify.py`:
    conservative escalation bounds with `dj.default_policy(Q)` (default `top=0.7`, `margin=0.2`,
    `band=(0.3, 0.7)`). Never tune thresholds after seeing scores to force a clean audit.
 4. **Pilot before sweeping.** Judge a representative sample (including obvious pure docs and
-   known mixed-mode edge cases like `README.md`), inspect verdicts against actual text, and
+   known mixed-mode edge cases like `README.md`), inspect findings against actual text, and
    run `jv.pilot_check`. If the flag, uncertainty, or catch-all rate exceeds ~40%, stop and
    read directly or adjust granularity (for example, switch from document to section level).
 5. **Run full scope and check invariants.** Judge every remaining unit under the same frozen
@@ -143,6 +143,7 @@ Every classification or violation report must include:
 - **Quadrant** (or `mixed_mode` / `index_or_meta` / `insufficient`)
 - **Confidence** (`high`, `medium`, or `low`)
 - **Evidence**: exact file path, line span, and specific structural or textual signals
+- Every finding must cite that evidence; never present a model probability as accuracy or quality.
 - **Accounting**: chosen method, declared scope, deterministic-settled vs judged vs manually
   verified counts, errors/unknown provenance, compass contradictions, quadrant balance, and
   unresolved items kept strictly separate from source-confirmed conclusions.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -297,6 +298,154 @@ class TestRubricsConsistencyAndInbox(unittest.TestCase):
         stale_status = jv.review_status(str(review_dir), Q=Q, root=str(self.root))
         self.assertFalse(stale_status["settled"])
         self.assertIn("docs/mixed.md", stale_status["drift"]["source"])
+
+    def _reviewed_inbox(self) -> tuple[Path, dict, dict]:
+        """Build and fully adjudicate the durable review exercised by the ledger tests."""
+        units = dj.doc_units(self.root, granularity="document")
+        report: dict = {}
+        states = jv.states(units, dj.render_doc_state, report=report)
+        manifest = jv.extraction(units, states, outcomes=report, root=self.root)
+        Q = dj.compass_rubric()
+        jv.freeze(Q, str(self.root / "compass-q.json"))
+        policy = dj.default_policy(Q)
+        answers = {
+            "docs/contradicted.md": _compass_answers("action", "acquisition", "reference"),
+            "docs/mixed.md": _compass_answers("mixed", "mixed", "mixed_mode"),
+        }
+        rows = jv.adopt(answers, states, Q, extraction=manifest)
+        review_dir = self.root / "review-ledger"
+        dj.open_review_inbox(
+            review_dir,
+            manifest,
+            rows,
+            Q=Q,
+            policy=policy,
+            question="quadrant",
+            root=self.root,
+            keys=["docs/contradicted.md", "docs/mixed.md"],
+        )
+        asked = jv.review_questions(str(review_dir), Q=Q, root=str(self.root), limit=5)
+        decisions = []
+        for item_id, binding in asked["bindings"].items():
+            decisions.append(
+                {
+                    "item": item_id,
+                    "fingerprint": binding["fingerprint"],
+                    "view": binding["view"],
+                    "verdict": "confirmed",
+                    "evidence": [binding["citation"]],
+                    "note": "Read full source span.",
+                }
+            )
+        jv.adjudicate(
+            str(review_dir),
+            decisions,
+            Q=Q,
+            reviewer={"kind": "human", "id": "doc-reviewer"},
+            root=str(self.root),
+        )
+        return review_dir, Q, asked["bindings"]
+
+    def test_export_adjudications_refuses_before_any_decision(self) -> None:
+        units = dj.doc_units(self.root, granularity="document")
+        report: dict = {}
+        states = jv.states(units, dj.render_doc_state, report=report)
+        manifest = jv.extraction(units, states, outcomes=report, root=self.root)
+        Q = dj.compass_rubric()
+        policy = dj.default_policy(Q)
+        rows = jv.adopt({"docs/mixed.md": _compass_answers("mixed", "mixed", "mixed_mode")},
+                        states, Q, extraction=manifest)
+        review_dir = self.root / "review-empty"
+        dj.open_review_inbox(
+            review_dir,
+            manifest,
+            rows,
+            Q=Q,
+            policy=policy,
+            question="quadrant",
+            root=self.root,
+            keys=["docs/mixed.md"],
+        )
+        out = self.root / "empty-ledger.json"
+        with self.assertRaises(ValueError):
+            dj.export_adjudications(review_dir, out, Q=Q, root=self.root)
+        self.assertFalse(out.exists())
+
+    def test_export_adjudications_ledger_matches_status_and_expires_on_source_change(self) -> None:
+        review_dir, Q, bindings = self._reviewed_inbox()
+        status = jv.review_status(str(review_dir), Q=Q, root=str(self.root))
+        self.assertTrue(status["settled"])
+
+        out = self.root / "ledgers" / "adjudications.json"
+        ledger = dj.export_adjudications(review_dir, out, Q=Q, root=self.root)
+        self.assertEqual(out.read_text(encoding="utf-8"), json.dumps(ledger, indent=2,
+                                                                  ensure_ascii=False, sort_keys=True) + "\n")
+        self.assertFalse(ledger["grants_authority"])
+        reloaded = json.loads(out.read_text(encoding="utf-8"))
+        self.assertEqual(reloaded, ledger)
+        self.assertEqual(ledger["review"]["qhash"], status["qhash"])
+        self.assertEqual(ledger["review"]["manifest_digest"], status["manifest_digest"])
+        self.assertEqual(ledger["review"]["policy_digest"], status["policy_digest"])
+        self.assertEqual(ledger["review"]["settled"], status["settled"])
+        self.assertEqual(ledger["review"]["stale"], status["stale"])
+        items = {item["item"]: item for item in jv.review_items(str(review_dir), Q=Q, root=str(self.root))}
+        self.assertEqual({entry["item"] for entry in ledger["entries"]}, set(bindings))
+        for entry in ledger["entries"]:
+            source = items[entry["item"]]
+            self.assertEqual(entry["decision"], "confirmed")
+            self.assertEqual(entry["unit"], source["unit"])
+            self.assertEqual(entry["fingerprint"], source["fingerprint"])
+            self.assertEqual(entry["view"], source["view"])
+            self.assertIsNone(entry["stale"])
+            self.assertTrue(entry["settled"])
+            self.assertEqual(entry["qhash"], status["qhash"])
+            fields = ("file", "start", "end", "file_sha256", "text_sha256")
+            self.assertEqual([{key: cited[key] for key in fields} for cited in entry["cited"]],
+                             [{key: record[key] for key in fields}
+                              for record in source["history"][-1]["evidence"]])
+            self.assertNotIn("quote", entry["cited"][0])
+
+        current = dj.adjudications_status(out, Q=Q, root=self.root)
+        self.assertFalse(current["grants_authority"])
+        self.assertFalse(current["rubric_changed"])
+        self.assertEqual(current["counts"], {"total": 2, "current": 2, "expired": 0, "undecided": 0})
+        self.assertEqual(current["expired"], {})
+        self.assertTrue(current["settled"])
+
+        mixed_item = next(entry["item"] for entry in ledger["entries"] if entry["unit"] == "docs/mixed.md")
+        (self.root / "docs" / "mixed.md").write_text("# Split done\n\nUpdated text.\n", encoding="utf-8")
+        after = dj.adjudications_status(out, Q=Q, root=self.root)
+        self.assertFalse(after["grants_authority"])
+        self.assertEqual(after["expired"], {mixed_item: "stale_source"})
+        self.assertEqual(after["counts"], {"total": 2, "current": 1, "expired": 1, "undecided": 0})
+        self.assertNotIn(mixed_item, after["current"])
+
+    def test_adjudications_status_reports_rubric_change_as_expired(self) -> None:
+        review_dir, Q, _ = self._reviewed_inbox()
+        out = self.root / "adjudications.json"
+        dj.export_adjudications(review_dir, out, Q=Q, root=self.root)
+        changed = dj.compass_rubric()
+        changed["quadrant"]["criteria"].pop("insufficient")
+        status = dj.adjudications_status(out, Q=changed, root=self.root)
+        self.assertTrue(status["rubric_changed"])
+        self.assertEqual(status["counts"]["current"], 0)
+        self.assertEqual(set(status["expired"].values()), {"stale_rubric"})
+        self.assertFalse(status["grants_authority"])
+
+        # Exporting under the changed rubric refuses rather than writing a ledger for old decisions.
+        refused = self.root / "drifted.json"
+        with self.assertRaises(ValueError):
+            dj.export_adjudications(review_dir, refused, Q=changed, root=self.root)
+        self.assertFalse(refused.exists())
+
+    def test_adjudications_status_reads_the_frozen_root_without_being_told(self) -> None:
+        review_dir, Q, _ = self._reviewed_inbox()
+        out = self.root / "adjudications.json"
+        ledger = dj.export_adjudications(review_dir, out, Q=Q)
+        self.assertEqual(ledger["review"]["root"], str(self.root.resolve()))
+        status = dj.adjudications_status(out, Q=Q)
+        self.assertEqual(status["counts"]["current"], 2)
+        self.assertFalse(status["grants_authority"])
 
     def test_vendored_prepare_documentation_works(self) -> None:
         sources = [

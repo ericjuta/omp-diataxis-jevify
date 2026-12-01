@@ -16,6 +16,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import re
@@ -846,6 +847,221 @@ def open_review_inbox(
     )
 
 
+_ADJUDICATION_LEDGER_SCHEMA = "diataxis-adjudications/1"
+_ADJUDICATION_STATUS_SCHEMA = "diataxis-adjudications-status/1"
+
+
+def _review_plan_root(review_dir: str | os.PathLike[str]) -> str:
+    """The review's frozen root, read through the harness's own locked, verified plan reader."""
+    bundle = jv._open_review(str(review_dir))
+    try:
+        return jv._read_review_plan(bundle)["root"]
+    finally:
+        bundle.release()
+
+
+def export_adjudications(
+    review_dir: str | os.PathLike[str],
+    out_path: str | os.PathLike[str],
+    *,
+    Q: Mapping[str, Any],
+    root: str | os.PathLike[str] | None = None,
+) -> dict[str, Any]:
+    """Write one sorted JSON ledger of the decisions recorded in a durable review.
+
+    Each entry names the review item, its unit, the current decision, the fingerprint the
+    decision was made against, every source range the decision cited, and the rubric qhash.
+    The ledger copies only the fields `jv.review_status` reports (`settled`, `stale`, `drift`)
+    and always carries `grants_authority: False`.
+
+    Refuses with ValueError when the review no longer matches the current rubric or policy,
+    because the recorded decisions were made under different questions. A source that changed
+    after the review started does not refuse the export; it marks the affected entries stale so
+    `adjudications_status` can report them as expired. Refuses when no item has a decision.
+
+    The return value is exactly the document written to `out_path`.
+    """
+    root_arg = str(root) if root is not None else None
+    status = jv.review_status(str(review_dir), Q=Q, root=root_arg)
+    if status["drift"]["rubric"] or status["drift"]["policy"]:
+        raise ValueError("refusing export: the review drifted from the current rubric or policy")
+    items = jv.review_items(str(review_dir), Q=Q, root=root_arg)
+    if not any(item["verdict"] != "pending" for item in items):
+        raise ValueError("refusing export: no decision has been recorded for any item")
+
+    entries = []
+    for item in items:
+        history = item["history"]
+        latest = history[-1] if history else None
+        cited = []
+        if latest is not None:
+            for record in latest["evidence"]:
+                cited.append({
+                    "file": record["file"],
+                    "start": record["start"],
+                    "end": record["end"],
+                    "file_sha256": record["file_sha256"],
+                    "text_sha256": record["text_sha256"],
+                })
+        entries.append({
+            "item": item["item"],
+            "unit": item["unit"],
+            "decision": item["verdict"],
+            "decided_by": None if latest is None else {
+                "reviewer": latest["reviewer"],
+                "identity": latest["identity"],
+            },
+            "fingerprint": item["fingerprint"],
+            "view": item["view"],
+            "cited": cited,
+            "stale": item["stale"],
+            # A settled entry needs the whole review to be settled, so the ledger never claims
+            # more than jv.review_status reports.
+            "settled": bool(status["settled"] and item["stale"] is None
+                            and item["verdict"] in ("confirmed", "overturned")),
+            "qhash": status["qhash"],
+        })
+
+    ledger = {
+        "schema": _ADJUDICATION_LEDGER_SCHEMA,
+        "grants_authority": False,
+        "review": {
+            "path": str(Path(review_dir).resolve()),
+            # The frozen root, so a later status check can re-hash cited sources without being told.
+            "root": str(Path(root).resolve()) if root is not None else _review_plan_root(review_dir),
+            "qhash": status["qhash"],
+            "manifest_digest": status["manifest_digest"],
+            "policy_digest": status["policy_digest"],
+            "settled": status["settled"],
+            "complete": status["complete"],
+            "stale": status["stale"],
+            "drift": status["drift"],
+        },
+        "entries": entries,
+    }
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(ledger, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
+                   encoding="utf-8")
+    return ledger
+
+
+def _ledger_source_sha(root_path: Path | None, citation: Mapping[str, Any]) -> str | None:
+    """SHA-256 of one cited source, or None when it is gone. Unsafe paths are refused."""
+    rel = citation.get("file")
+    if root_path is None:
+        raise ValueError("adjudications_status needs the review root to check cited sources")
+    if not isinstance(rel, str) or not rel or Path(rel).is_absolute():
+        raise ValueError(f"ledger cites an unsafe source path: {rel!r}")
+    path = root_path / rel
+    if path.is_symlink():
+        raise ValueError(f"ledger cites a symlink: {rel!r}")
+    try:
+        resolved = path.resolve()
+    except OSError:
+        return None
+    if not resolved.is_relative_to(root_path):
+        raise ValueError(f"ledger cites a path outside the review root: {rel!r}")
+    if not resolved.is_file():
+        return None
+    try:
+        return hashlib.sha256(resolved.read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
+def adjudications_status(
+    path: str | os.PathLike[str],
+    *,
+    Q: Mapping[str, Any],
+    root: str | os.PathLike[str] | None = None,
+) -> dict[str, Any]:
+    """Report which ledger entries still hold and which expired after the export.
+
+    An entry expires for `stale_rubric` when the current rubric hashes differently, for the
+    review's own reason when it was already stale at export, and for `stale_source` when any
+    source range it cited changed or disappeared. Expiry is driven by the cited source, so an
+    edited document invalidates the decision that quoted it. Pending entries are listed as
+    undecided rather than current. A ledger never grants edit authority: `grants_authority`
+    is always False, whether or not any entry is current.
+    """
+    ledger_path = Path(path)
+    try:
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    except OSError as error:
+        raise ValueError(f"cannot read adjudication ledger {ledger_path}: {error}") from None
+    except json.JSONDecodeError as error:
+        raise ValueError(f"adjudication ledger {ledger_path} is not JSON: {error}") from None
+    if not isinstance(ledger, dict) or ledger.get("schema") != _ADJUDICATION_LEDGER_SCHEMA:
+        raise ValueError(f"not a diataxis adjudication ledger: {ledger_path}")
+    if ledger.get("grants_authority") is not False:
+        raise ValueError("adjudication ledger must carry grants_authority False")
+    review = ledger.get("review")
+    entries = ledger.get("entries")
+    if (not isinstance(review, dict) or not isinstance(review.get("qhash"), str)
+            or not isinstance(entries, list)):
+        raise ValueError("adjudication ledger is missing its review identity or entries")
+
+    root_value = root if root is not None else review.get("root")
+    root_path = None if root_value is None else Path(root_value).resolve()
+    current_qhash = jv.qhash(Q)
+    rubric_changed = review["qhash"] != current_qhash
+    current: list[str] = []
+    expired: dict[str, str] = {}
+    undecided: list[str] = []
+    for entry in entries:
+        if (not isinstance(entry, dict) or not isinstance(entry.get("item"), str)
+                or not entry["item"] or entry.get("qhash") != review["qhash"]
+                or entry.get("decision") not in ("confirmed", "overturned", "unresolved", "pending")
+                or not isinstance(entry.get("cited"), list)):
+            raise ValueError("adjudication ledger holds an invalid entry")
+        item = entry["item"]
+        if item in expired or item in current or item in undecided:
+            raise ValueError(f"adjudication ledger repeats item {item!r}")
+        if entry["decision"] == "pending":
+            undecided.append(item)
+            continue
+        reason = None
+        if rubric_changed:
+            reason = "stale_rubric"
+        elif entry.get("stale"):
+            reason = str(entry["stale"])
+        else:
+            for citation in entry["cited"]:
+                if (not isinstance(citation, dict) or not isinstance(citation.get("file_sha256"), str)
+                        or type(citation.get("start")) is not int
+                        or type(citation.get("end")) is not int):
+                    raise ValueError(f"adjudication ledger entry {item!r} holds an invalid citation")
+                if _ledger_source_sha(root_path, citation) != citation["file_sha256"]:
+                    reason = "stale_source"
+                    break
+        if reason is not None:
+            expired[item] = reason
+        else:
+            current.append(item)
+
+    return {
+        "schema": _ADJUDICATION_STATUS_SCHEMA,
+        "ledger": str(ledger_path),
+        "review_qhash": review["qhash"],
+        "qhash": current_qhash,
+        "rubric_changed": rubric_changed,
+        "entries": len(entries),
+        "current": sorted(current),
+        "expired": dict(sorted(expired.items())),
+        "undecided": sorted(undecided),
+        "counts": {
+            "total": len(entries),
+            "current": len(current),
+            "expired": len(expired),
+            "undecided": len(undecided),
+        },
+        "review_settled": review.get("settled") is True,
+        "settled": bool(not expired and not undecided and review.get("settled") is True),
+        "grants_authority": False,
+    }
+
+
 class dj:
     """Namespace mirror of module helpers alongside jevify's `jv` for interactive cells."""
 
@@ -870,3 +1086,5 @@ class dj:
     compass_consistency = staticmethod(compass_consistency)
     audit_summary = staticmethod(audit_summary)
     open_review_inbox = staticmethod(open_review_inbox)
+    export_adjudications = staticmethod(export_adjudications)
+    adjudications_status = staticmethod(adjudications_status)
