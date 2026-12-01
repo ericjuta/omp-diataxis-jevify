@@ -1,0 +1,27 @@
+{
+	"name": "@ericjuta/omp-diataxis-jevify",
+	"version": "0.1.0",
+	"description": "Oh My Pi plugin: Diataxis rubric-first documentation audits, Compass classification, mixed-mode split planning and doc drift review, plus the vendored keithpatton/diataxis-agent-skill",
+	"license": "(MIT AND CC-BY-SA-4.0)",
+	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ericjuta/omp-diataxis-jevify.git"
+	},
+	"homepage": "https://github.com/ericjuta/omp-diataxis-jevify#readme",
+	"bugs": {
+		"url": "https://github.com/ericjuta/omp-diataxis-jevify/issues"
+	},
+	"keywords": ["omp", "oh-my-pi", "omp-plugin", "skill", "diataxis", "documentation", "jevify", "judge_batch"],
+	"files": [
+		"skills/omp-diataxis-jevify/*.md",
+		"skills/omp-diataxis-jevify/*.py",
+		"skills/omp-diataxis-jevify/references",
+		"skills/diataxis",
+		"vendor/diataxis-agent-skill",
+		"licenses",
+		"README.md",
+		"LICENSE"
+	],
+	"omp": {}
+}

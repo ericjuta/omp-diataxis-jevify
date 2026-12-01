@@ -9,7 +9,7 @@ mkdir -p "$TARGET_DIR"
 
 rm -rf "$TARGET_DIR/omp-diataxis-jevify" "$TARGET_DIR/diataxis-jevify" "$TARGET_DIR/diataxis"
 cp -R "$REPO_DIR/skills/omp-diataxis-jevify" "$TARGET_DIR/omp-diataxis-jevify"
-cp -R "$REPO_DIR/vendor/diataxis-agent-skill/diataxis" "$TARGET_DIR/diataxis"
+cp -R "$REPO_DIR/skills/diataxis" "$TARGET_DIR/diataxis"
 
 echo "Installed skills into $TARGET_DIR:"
 echo "  - $TARGET_DIR/omp-diataxis-jevify"

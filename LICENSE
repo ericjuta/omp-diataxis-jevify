@@ -3,7 +3,7 @@
 This repository combines two upstream works under their respective licenses:
 
 1. **Diátaxis-derived documentation, skill instructions, rubrics, and vendored Diátaxis references**
-   (`vendor/diataxis-agent-skill/`, `skills/omp-diataxis-jevify/SKILL.md`,
+   (`vendor/diataxis-agent-skill/`, `skills/diataxis/`, `skills/omp-diataxis-jevify/SKILL.md`,
    `skills/omp-diataxis-jevify/reference.md`, `skills/omp-diataxis-jevify/references/`, and the
    Diátaxis taxonomy definitions inside `skills/omp-diataxis-jevify/diataxis_jevify.py`):
    Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)**.

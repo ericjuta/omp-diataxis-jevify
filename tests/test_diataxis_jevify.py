@@ -10,6 +10,7 @@ import unittest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = REPO_ROOT / "skills" / "omp-diataxis-jevify"
 VENDOR_DIR = REPO_ROOT / "vendor" / "diataxis-agent-skill"
+VENDORED_SKILL_DIR = REPO_ROOT / "skills" / "diataxis"
 
 if str(SKILL_DIR) not in sys.path:
     sys.path.insert(0, str(SKILL_DIR))
@@ -44,9 +45,9 @@ class TestVendorIntegrity(unittest.TestCase):
         self.assertTrue((VENDOR_DIR / "LICENSE").is_file())
         self.assertTrue((VENDOR_DIR / "CITATION.cff").is_file())
         self.assertTrue((VENDOR_DIR / "UPSTREAM.md").is_file())
-        self.assertTrue((VENDOR_DIR / "diataxis" / "SKILL.md").is_file())
+        self.assertTrue((VENDORED_SKILL_DIR / "SKILL.md").is_file())
         for name in ("quadrants.md", "compass.md", "anti-patterns.md"):
-            vendored = (VENDOR_DIR / "diataxis" / "references" / name).read_bytes()
+            vendored = (VENDORED_SKILL_DIR / "references" / name).read_bytes()
             copied = (SKILL_DIR / "references" / name).read_bytes()
             self.assertEqual(vendored, copied, f"Reference {name} drifted from vendored upstream")
             loaded = dj.load_reference(name.removesuffix(".md"))
