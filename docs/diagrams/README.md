@@ -1,9 +1,9 @@
 # Diagrams
 
 Four isometric views of the repository, rendered with
-[isodia](https://github.com/ericjuta/isodia-mcp). They describe the tree at commit `f1baac4` (tag
-`v0.1.1`). The package layout is the part most likely to move first, so the repository map goes stale
-first.
+[isodia](https://github.com/ericjuta/isodia-mcp). They ship with tag `v0.2.0`, the release that added
+this documentation set. The package layout is the part most likely to move first, so the repository
+map goes stale first.
 
 ## Repository map
 
