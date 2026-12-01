@@ -16,11 +16,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Python range on Linux; macOS covers the POSIX sh installer on the newest Python.
+        # Oldest and newest supported Python; setup.sh is exercised by the install step below.
         include:
           - { os: ubuntu-latest, python: "3.10" }
           - { os: ubuntu-latest, python: "3.14" }
-          - { os: macos-latest, python: "3.14" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

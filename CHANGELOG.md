@@ -3,6 +3,22 @@
 All notable changes to this project are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `evals/`: a fixed 24-document fixture and two classifier arms (`plain`, `rubric`) with a grader
+  that reports accuracy against intended labels. First run recorded in `evals/README.md`.
+- `dj.export_adjudications()` and `dj.adjudications_status()`: review decisions export to a JSON
+  ledger that expires when a cited source or the rubric changes. Ledgers never grant edit authority.
+
+### Changed
+
+- Documentation calls a model label a finding, not a verdict, and states that a model probability is
+  not accuracy. The README leads with the two properties that have ground truth (drift and quadrant
+  coverage); quadrant classification is described as a lint.
+- CI runs Python 3.10 and 3.14 on Linux only; macOS was dropped from the matrix.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added
