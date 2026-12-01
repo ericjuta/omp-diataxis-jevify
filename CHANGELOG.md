@@ -16,7 +16,7 @@ All notable changes to this project are recorded here. Versions follow
 
 ### Added
 
-- GitHub Actions CI: tests on Python 3.10 and 3.14 on Linux and macOS, a `setup.sh` install
+- GitHub Actions CI: tests on Python 3.10 and 3.14 on Linux and 3.14 on macOS, a `setup.sh` install
   smoke test, and a check that the packed package contains both skills.
 - A test that keeps the package version, skill metadata, README install pin and changelog in
   step.

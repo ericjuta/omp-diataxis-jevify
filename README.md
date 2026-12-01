@@ -16,7 +16,7 @@ unchanged.
 | `tests/test_diataxis_jevify.py` | Offline verification suite covering inventory, fence-aware section splitting, deterministic signals, all 5 frozen rubrics, Compass consistency checks, doc-set balance reporting, durable review inbox drift, and vendor integrity | MIT |
 | `package.json` | Oh My Pi plugin manifest (`omp` field); OMP discovers both skills from `skills/` | MIT |
 | `tests/test_omp_plugin.py` | Plugin packaging checks: manifest, skill layout and frontmatter, no symlinked skills, packed files | MIT |
-| `.github/workflows/ci.yml` | CI: tests on Python 3.10 and 3.14 (Linux and macOS), `setup.sh` install smoke, and a packed-package check | MIT |
+| `.github/workflows/ci.yml` | CI: tests on Python 3.10 and 3.14 on Linux and 3.14 on macOS, `setup.sh` install smoke, and a packed-package check | MIT |
 | `CHANGELOG.md` | Release notes | MIT |
 | `setup.sh` | Idempotent installer copying both `omp-diataxis-jevify` and vendored `diataxis` into `~/.agents/skills/` (or a target directory) and running the test suite | MIT |
 
