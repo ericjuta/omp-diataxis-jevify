@@ -1,0 +1,1942 @@
+{
+  "version": "",
+  "title": "omp-diataxis-jevify onboarding",
+  "description": "Onboarding diagram set for the omp-diataxis-jevify OMP plugin: repository map, rubric-first audit workflow, and the receipt-bound evidence path.",
+  "items": [
+    {
+      "id": "pkg-json",
+      "name": "package.json (omp field)",
+      "icon": "document"
+    },
+    {
+      "id": "skill-main",
+      "name": "SKILL.md",
+      "description": "<p>Method selection and governance rules</p>",
+      "icon": "agent"
+    },
+    {
+      "id": "skill-ref",
+      "name": "reference.md",
+      "description": "<p>On-demand helper API and recipes</p>",
+      "icon": "document"
+    },
+    {
+      "id": "diataxis-skill",
+      "name": "skills/diataxis",
+      "description": "<p>Upstream skill, unmodified</p>",
+      "icon": "package-module"
+    },
+    {
+      "id": "dj",
+      "name": "diataxis_jevify.py",
+      "description": "<p>Inventory, signals, 5 frozen rubrics, consistency, summary</p>",
+      "icon": "code"
+    },
+    {
+      "id": "jv",
+      "name": "jevify.py",
+      "description": "<p>Extraction, freeze, run/adopt, flag, review queue</p>",
+      "icon": "gear"
+    },
+    {
+      "id": "evidence",
+      "name": "evidence.py",
+      "icon": "vault"
+    },
+    {
+      "id": "workflows",
+      "name": "workflows.py",
+      "icon": "pipeline"
+    },
+    {
+      "id": "refs",
+      "name": "references/*.md",
+      "description": "<p>Quadrants, compass, anti-patterns</p>",
+      "icon": "table"
+    },
+    {
+      "id": "tests",
+      "name": "tests/",
+      "description": "<p>11 offline tests, stdlib only</p>",
+      "icon": "shield"
+    },
+    {
+      "id": "ci",
+      "name": "ci.yml",
+      "description": "<p>3.10 + 3.14 Linux, 3.14 macOS, pack check</p>",
+      "icon": "pipeline"
+    },
+    {
+      "id": "setup",
+      "name": "setup.sh",
+      "description": "<p>Copies both skills, runs the suite</p>",
+      "icon": "gear"
+    },
+    {
+      "id": "scan",
+      "name": "scan_docs",
+      "description": "<p>Deterministic Markdown discovery</p>",
+      "icon": "search"
+    },
+    {
+      "id": "units",
+      "name": "doc_units",
+      "description": "<p>Span-bound units with sha256</p>",
+      "icon": "document"
+    },
+    {
+      "id": "facts",
+      "name": "deterministic_facts",
+      "description": "<p>Settles empty and index-only docs, no model call</p>",
+      "icon": "shield"
+    },
+    {
+      "id": "rubric",
+      "name": "Pick a rubric",
+      "description": "<p>Compass, anti-pattern, split plan, drift, gate</p>",
+      "icon": "gear"
+    },
+    {
+      "id": "freeze",
+      "name": "jv.freeze",
+      "description": "<p>Fix the wording hash before scoring</p>",
+      "icon": "lock"
+    },
+    {
+      "id": "render",
+      "name": "jv.states",
+      "description": "<p>Untrusted text with signals</p>",
+      "icon": "code"
+    },
+    {
+      "id": "judge",
+      "name": "jv.run",
+      "description": "<p>Batched judge, receipt per run</p>",
+      "icon": "model"
+    },
+    {
+      "id": "consistency",
+      "name": "compass_consistency",
+      "description": "<p>Axes vs quadrant, confidence, errors</p>",
+      "icon": "shield"
+    },
+    {
+      "id": "summary",
+      "name": "audit_summary",
+      "description": "<p>Balance, gaps, unresolved keys</p>",
+      "icon": "chart"
+    },
+    {
+      "id": "inbox",
+      "name": "Review inbox",
+      "description": "<p>Frozen excerpt and fingerprint</p>",
+      "icon": "folder"
+    },
+    {
+      "id": "adjudicate",
+      "name": "jv.adjudicate",
+      "description": "<p>confirmed / overturned / unresolved</p>",
+      "icon": "key"
+    },
+    {
+      "id": "grants",
+      "name": "grants_authority: False",
+      "description": "<p>Confirmation never authorizes edits</p>",
+      "icon": "firewall"
+    },
+    {
+      "id": "readme",
+      "name": "README.md",
+      "description": "<p>What it is and the install line</p>",
+      "icon": "document"
+    },
+    {
+      "id": "docs-index",
+      "name": "docs/README.md",
+      "description": "<p>Quadrant index</p>",
+      "icon": "folder"
+    },
+    {
+      "id": "tut-1",
+      "name": "first-audit.md",
+      "description": "<p>Guided first sweep, no choices</p>",
+      "icon": "user"
+    },
+    {
+      "id": "how-1",
+      "name": "install-in-omp.md",
+      "icon": "package-module"
+    },
+    {
+      "id": "how-2",
+      "name": "install-for-other-agents.md",
+      "icon": "agent"
+    },
+    {
+      "id": "how-3",
+      "name": "audit-a-docs-folder.md",
+      "icon": "search"
+    },
+    {
+      "id": "how-4",
+      "name": "split-a-mixed-mode-document.md",
+      "icon": "switch-module"
+    },
+    {
+      "id": "how-5",
+      "name": "check-docs-for-drift.md",
+      "icon": "shield"
+    },
+    {
+      "id": "how-6",
+      "name": "run-tests-and-cut-a-release.md",
+      "icon": "pipeline"
+    },
+    {
+      "id": "ref-1",
+      "name": "helper.md",
+      "description": "<p>Every dj and jv symbol</p>",
+      "icon": "table"
+    },
+    {
+      "id": "ref-2",
+      "name": "rubrics.md",
+      "description": "<p>Questions and labels per rubric</p>",
+      "icon": "key"
+    },
+    {
+      "id": "ref-3",
+      "name": "package-layout.md",
+      "description": "<p>Files, discovery, packaging</p>",
+      "icon": "cube"
+    },
+    {
+      "id": "exp-1",
+      "name": "method-first.md",
+      "description": "<p>Why checks precede judgment</p>",
+      "icon": "chart"
+    },
+    {
+      "id": "diagrams",
+      "name": "docs/diagrams",
+      "icon": "image"
+    },
+    {
+      "id": "walkthrough",
+      "name": "docs/walkthrough",
+      "description": "<p>Publishable tour, reader link</p>",
+      "icon": "browser"
+    },
+    {
+      "id": "files",
+      "name": "Markdown files",
+      "icon": "document"
+    },
+    {
+      "id": "manifest",
+      "name": "Extraction manifest",
+      "description": "<p>File and unit sha256, spans, coverage</p>",
+      "icon": "lock"
+    },
+    {
+      "id": "states",
+      "name": "Rendered states",
+      "description": "<p>Untrusted text plus structural signals</p>",
+      "icon": "code"
+    },
+    {
+      "id": "rows",
+      "name": "Run rows + receipt",
+      "description": "<p>qhash, model, cost, coverage</p>",
+      "icon": "table"
+    },
+    {
+      "id": "flags",
+      "name": "jv.flag",
+      "description": "<p>Errors, drift, truncation, provenance</p>",
+      "icon": "bell"
+    },
+    {
+      "id": "verdict",
+      "name": "Adjudication",
+      "description": "<p>confirmed, overturned, unresolved</p>",
+      "icon": "user"
+    },
+    {
+      "id": "noedit",
+      "name": "No edit authority",
+      "description": "<p>grants_authority is always false</p>",
+      "icon": "firewall"
+    }
+  ],
+  "views": [
+    {
+      "id": "overview",
+      "name": "Repository map",
+      "items": [
+        {
+          "id": "pkg-json",
+          "tile": {
+            "x": 0,
+            "y": -14
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "skill-main",
+          "tile": {
+            "x": 0,
+            "y": -17
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "skill-ref",
+          "tile": {
+            "x": 0,
+            "y": -20
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "diataxis-skill",
+          "tile": {
+            "x": -4,
+            "y": -31
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "dj",
+          "tile": {
+            "x": 2,
+            "y": -28
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "jv",
+          "tile": {
+            "x": 2,
+            "y": -31
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "evidence",
+          "tile": {
+            "x": 1,
+            "y": -34
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "workflows",
+          "tile": {
+            "x": 4,
+            "y": -34
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "refs",
+          "tile": {
+            "x": -4,
+            "y": -28
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "tests",
+          "tile": {
+            "x": -1,
+            "y": -6
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "ci",
+          "tile": {
+            "x": -2,
+            "y": -3
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "setup",
+          "tile": {
+            "x": 1,
+            "y": -3
+          },
+          "labelHeight": 80
+        }
+      ],
+      "rectangles": [
+        {
+          "id": "pkg",
+          "color": "color1",
+          "from": {
+            "x": -2,
+            "y": -21
+          },
+          "to": {
+            "x": 2,
+            "y": -10
+          }
+        },
+        {
+          "id": "helper",
+          "color": "color6",
+          "from": {
+            "x": 0,
+            "y": -35
+          },
+          "to": {
+            "x": 5,
+            "y": -24
+          }
+        },
+        {
+          "id": "vendor",
+          "color": "color2",
+          "from": {
+            "x": -6,
+            "y": -32
+          },
+          "to": {
+            "x": -2,
+            "y": -24
+          }
+        },
+        {
+          "id": "verify",
+          "color": "color7",
+          "from": {
+            "x": -3,
+            "y": -7
+          },
+          "to": {
+            "x": 2,
+            "y": 1
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "id": "pkg-json-to-skill-main",
+          "description": "declares",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "pkg-json-to-skill-main:0",
+              "ref": {
+                "item": "pkg-json"
+              }
+            },
+            {
+              "id": "pkg-json-to-skill-main:1",
+              "ref": {
+                "item": "skill-main"
+              }
+            }
+          ]
+        },
+        {
+          "id": "skill-main-to-skill-ref",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "skill-main-to-skill-ref:0",
+              "ref": {
+                "item": "skill-main"
+              }
+            },
+            {
+              "id": "skill-main-to-skill-ref:1",
+              "ref": {
+                "item": "skill-ref"
+              }
+            }
+          ]
+        },
+        {
+          "id": "skill-main-to-dj",
+          "description": "%load",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "skill-main-to-dj:0",
+              "ref": {
+                "item": "skill-main"
+              }
+            },
+            {
+              "id": "skill-main-to-dj:1",
+              "ref": {
+                "item": "dj"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dj-to-jv",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "dj-to-jv:0",
+              "ref": {
+                "item": "dj"
+              }
+            },
+            {
+              "id": "dj-to-jv:1",
+              "ref": {
+                "item": "jv"
+              }
+            }
+          ]
+        },
+        {
+          "id": "jv-to-evidence",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "jv-to-evidence:0",
+              "ref": {
+                "item": "jv"
+              }
+            },
+            {
+              "id": "jv-to-evidence:1",
+              "ref": {
+                "item": "evidence"
+              }
+            }
+          ]
+        },
+        {
+          "id": "jv-to-workflows",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "jv-to-workflows:0",
+              "ref": {
+                "item": "jv"
+              }
+            },
+            {
+              "id": "jv-to-workflows:1",
+              "ref": {
+                "item": "workflows"
+              }
+            }
+          ]
+        },
+        {
+          "id": "skill-main-to-refs",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "skill-main-to-refs:0",
+              "ref": {
+                "item": "skill-main"
+              }
+            },
+            {
+              "id": "skill-main-to-refs:1",
+              "ref": {
+                "item": "refs"
+              }
+            }
+          ]
+        },
+        {
+          "id": "refs-to-diataxis-skill",
+          "color": "slate",
+          "style": "DOTTED",
+          "anchors": [
+            {
+              "id": "refs-to-diataxis-skill:0",
+              "ref": {
+                "item": "refs"
+              }
+            },
+            {
+              "id": "refs-to-diataxis-skill:1",
+              "ref": {
+                "item": "diataxis-skill"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tests-to-dj",
+          "description": "imports",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "tests-to-dj:0",
+              "ref": {
+                "item": "tests"
+              }
+            },
+            {
+              "id": "tests-to-dj:1",
+              "ref": {
+                "item": "dj"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ci-to-tests",
+          "description": "runs",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "ci-to-tests:0",
+              "ref": {
+                "item": "ci"
+              }
+            },
+            {
+              "id": "ci-to-tests:1",
+              "ref": {
+                "item": "tests"
+              }
+            }
+          ]
+        },
+        {
+          "id": "setup-to-skill-main",
+          "color": "slate",
+          "style": "DOTTED",
+          "anchors": [
+            {
+              "id": "setup-to-skill-main:0",
+              "ref": {
+                "item": "setup"
+              }
+            },
+            {
+              "id": "setup-to-skill-main:1",
+              "ref": {
+                "item": "skill-main"
+              }
+            }
+          ]
+        }
+      ],
+      "textBoxes": [
+        {
+          "id": "pkg-label",
+          "tile": {
+            "x": -1,
+            "y": -11
+          },
+          "content": "Package",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "helper-label",
+          "tile": {
+            "x": 1,
+            "y": -25
+          },
+          "content": "Python helper",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "vendor-label",
+          "tile": {
+            "x": -5,
+            "y": -25
+          },
+          "content": "Vendored",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "verify-label",
+          "tile": {
+            "x": -2,
+            "y": 0
+          },
+          "content": "Verification",
+          "fontSize": 0.6,
+          "orientation": "X"
+        }
+      ]
+    },
+    {
+      "id": "audit-path",
+      "name": "Audit path",
+      "items": [
+        {
+          "id": "scan",
+          "tile": {
+            "x": 0,
+            "y": -3
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "units",
+          "tile": {
+            "x": 0,
+            "y": -6
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "facts",
+          "tile": {
+            "x": 0,
+            "y": -9
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "rubric",
+          "tile": {
+            "x": 0,
+            "y": -17
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "freeze",
+          "tile": {
+            "x": 0,
+            "y": -20
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "render",
+          "tile": {
+            "x": 0,
+            "y": -28
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "judge",
+          "tile": {
+            "x": 0,
+            "y": -31
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "consistency",
+          "tile": {
+            "x": -1,
+            "y": -39
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "summary",
+          "tile": {
+            "x": -1,
+            "y": -42
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "inbox",
+          "tile": {
+            "x": 0,
+            "y": -50
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "adjudicate",
+          "tile": {
+            "x": 0,
+            "y": -53
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "grants",
+          "tile": {
+            "x": 0,
+            "y": -56
+          },
+          "labelHeight": 80
+        }
+      ],
+      "rectangles": [
+        {
+          "id": "s1",
+          "color": "color1",
+          "from": {
+            "x": -2,
+            "y": -10
+          },
+          "to": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "id": "s2",
+          "color": "color7",
+          "from": {
+            "x": -2,
+            "y": -21
+          },
+          "to": {
+            "x": 2,
+            "y": -13
+          }
+        },
+        {
+          "id": "s3",
+          "color": "color6",
+          "from": {
+            "x": -2,
+            "y": -32
+          },
+          "to": {
+            "x": 2,
+            "y": -24
+          }
+        },
+        {
+          "id": "s4",
+          "color": "color5",
+          "from": {
+            "x": -2,
+            "y": -43
+          },
+          "to": {
+            "x": 1,
+            "y": -35
+          }
+        },
+        {
+          "id": "s5",
+          "color": "color2",
+          "from": {
+            "x": -2,
+            "y": -57
+          },
+          "to": {
+            "x": 2,
+            "y": -46
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "id": "scan-to-units",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "scan-to-units:0",
+              "ref": {
+                "item": "scan"
+              }
+            },
+            {
+              "id": "scan-to-units:1",
+              "ref": {
+                "item": "units"
+              }
+            }
+          ]
+        },
+        {
+          "id": "units-to-facts",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "units-to-facts:0",
+              "ref": {
+                "item": "units"
+              }
+            },
+            {
+              "id": "units-to-facts:1",
+              "ref": {
+                "item": "facts"
+              }
+            }
+          ]
+        },
+        {
+          "id": "facts-to-rubric",
+          "description": "remaining units",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "facts-to-rubric:0",
+              "ref": {
+                "item": "facts"
+              }
+            },
+            {
+              "id": "facts-to-rubric:1",
+              "ref": {
+                "item": "rubric"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rubric-to-freeze",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "rubric-to-freeze:0",
+              "ref": {
+                "item": "rubric"
+              }
+            },
+            {
+              "id": "rubric-to-freeze:1",
+              "ref": {
+                "item": "freeze"
+              }
+            }
+          ]
+        },
+        {
+          "id": "freeze-to-render",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "freeze-to-render:0",
+              "ref": {
+                "item": "freeze"
+              }
+            },
+            {
+              "id": "freeze-to-render:1",
+              "ref": {
+                "item": "render"
+              }
+            }
+          ]
+        },
+        {
+          "id": "render-to-judge",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "render-to-judge:0",
+              "ref": {
+                "item": "render"
+              }
+            },
+            {
+              "id": "render-to-judge:1",
+              "ref": {
+                "item": "judge"
+              }
+            }
+          ]
+        },
+        {
+          "id": "judge-to-consistency",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "judge-to-consistency:0",
+              "ref": {
+                "item": "judge"
+              }
+            },
+            {
+              "id": "judge-to-consistency:1",
+              "ref": {
+                "item": "consistency"
+              }
+            }
+          ]
+        },
+        {
+          "id": "consistency-to-summary",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "consistency-to-summary:0",
+              "ref": {
+                "item": "consistency"
+              }
+            },
+            {
+              "id": "consistency-to-summary:1",
+              "ref": {
+                "item": "summary"
+              }
+            }
+          ]
+        },
+        {
+          "id": "summary-to-inbox",
+          "description": "flagged keys",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "summary-to-inbox:0",
+              "ref": {
+                "item": "summary"
+              }
+            },
+            {
+              "id": "summary-to-inbox:1",
+              "ref": {
+                "item": "inbox"
+              }
+            }
+          ]
+        },
+        {
+          "id": "inbox-to-adjudicate",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "inbox-to-adjudicate:0",
+              "ref": {
+                "item": "inbox"
+              }
+            },
+            {
+              "id": "inbox-to-adjudicate:1",
+              "ref": {
+                "item": "adjudicate"
+              }
+            }
+          ]
+        },
+        {
+          "id": "adjudicate-to-grants",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "adjudicate-to-grants:0",
+              "ref": {
+                "item": "adjudicate"
+              }
+            },
+            {
+              "id": "adjudicate-to-grants:1",
+              "ref": {
+                "item": "grants"
+              }
+            }
+          ]
+        }
+      ],
+      "textBoxes": [
+        {
+          "id": "s1-label",
+          "tile": {
+            "x": -1,
+            "y": 0
+          },
+          "content": "1 Inventory",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "s2-label",
+          "tile": {
+            "x": -1,
+            "y": -14
+          },
+          "content": "2 Freeze",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "s3-label",
+          "tile": {
+            "x": -1,
+            "y": -25
+          },
+          "content": "3 Judge",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "s4-label",
+          "tile": {
+            "x": -1,
+            "y": -36
+          },
+          "content": "4 Verify",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "s5-label",
+          "tile": {
+            "x": -1,
+            "y": -47
+          },
+          "content": "5 Record",
+          "fontSize": 0.6,
+          "orientation": "X"
+        }
+      ]
+    },
+    {
+      "id": "where-the-docs-live",
+      "name": "Where the docs live",
+      "items": [
+        {
+          "id": "readme",
+          "tile": {
+            "x": -1,
+            "y": -3
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "docs-index",
+          "tile": {
+            "x": -1,
+            "y": -6
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "tut-1",
+          "tile": {
+            "x": -14,
+            "y": -14
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "how-1",
+          "tile": {
+            "x": -2,
+            "y": -25
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "how-2",
+          "tile": {
+            "x": -5,
+            "y": -28
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "how-3",
+          "tile": {
+            "x": 1,
+            "y": -25
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "how-4",
+          "tile": {
+            "x": 1,
+            "y": -28
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "how-5",
+          "tile": {
+            "x": 4,
+            "y": -28
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "how-6",
+          "tile": {
+            "x": -2,
+            "y": -28
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "ref-1",
+          "tile": {
+            "x": -9,
+            "y": -14
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "ref-2",
+          "tile": {
+            "x": -6,
+            "y": -14
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "ref-3",
+          "tile": {
+            "x": -3,
+            "y": -14
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "exp-1",
+          "tile": {
+            "x": 2,
+            "y": -14
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "diagrams",
+          "tile": {
+            "x": 10,
+            "y": -14
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "walkthrough",
+          "tile": {
+            "x": 10,
+            "y": -17
+          },
+          "labelHeight": 80
+        }
+      ],
+      "rectangles": [
+        {
+          "id": "router",
+          "color": "color3",
+          "from": {
+            "x": -2,
+            "y": -7
+          },
+          "to": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        {
+          "id": "tut",
+          "color": "color7",
+          "from": {
+            "x": -15,
+            "y": -15
+          },
+          "to": {
+            "x": -12,
+            "y": -10
+          }
+        },
+        {
+          "id": "how",
+          "color": "color6",
+          "from": {
+            "x": -6,
+            "y": -29
+          },
+          "to": {
+            "x": 5,
+            "y": -21
+          }
+        },
+        {
+          "id": "ref",
+          "color": "color1",
+          "from": {
+            "x": -10,
+            "y": -15
+          },
+          "to": {
+            "x": -2,
+            "y": -10
+          }
+        },
+        {
+          "id": "exp",
+          "color": "color2",
+          "from": {
+            "x": 0,
+            "y": -15
+          },
+          "to": {
+            "x": 5,
+            "y": -10
+          }
+        },
+        {
+          "id": "media",
+          "color": "color5",
+          "from": {
+            "x": 7,
+            "y": -18
+          },
+          "to": {
+            "x": 14,
+            "y": -10
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "id": "readme-to-docs-index",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "readme-to-docs-index:0",
+              "ref": {
+                "item": "readme"
+              }
+            },
+            {
+              "id": "readme-to-docs-index:1",
+              "ref": {
+                "item": "docs-index"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs-index-to-tut-1",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "docs-index-to-tut-1:0",
+              "ref": {
+                "item": "docs-index"
+              }
+            },
+            {
+              "id": "docs-index-to-tut-1:1",
+              "ref": {
+                "item": "tut-1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs-index-to-how-1",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "docs-index-to-how-1:0",
+              "ref": {
+                "item": "docs-index"
+              }
+            },
+            {
+              "id": "docs-index-to-how-1:1",
+              "ref": {
+                "item": "how-1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs-index-to-ref-1",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "docs-index-to-ref-1:0",
+              "ref": {
+                "item": "docs-index"
+              }
+            },
+            {
+              "id": "docs-index-to-ref-1:1",
+              "ref": {
+                "item": "ref-1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs-index-to-exp-1",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "docs-index-to-exp-1:0",
+              "ref": {
+                "item": "docs-index"
+              }
+            },
+            {
+              "id": "docs-index-to-exp-1:1",
+              "ref": {
+                "item": "exp-1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tut-1-to-how-3",
+          "description": "next",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "tut-1-to-how-3:0",
+              "ref": {
+                "item": "tut-1"
+              }
+            },
+            {
+              "id": "tut-1-to-how-3:1",
+              "ref": {
+                "item": "how-3"
+              }
+            }
+          ]
+        },
+        {
+          "id": "how-1-to-how-2",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "how-1-to-how-2:0",
+              "ref": {
+                "item": "how-1"
+              }
+            },
+            {
+              "id": "how-1-to-how-2:1",
+              "ref": {
+                "item": "how-2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "how-3-to-how-4",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "how-3-to-how-4:0",
+              "ref": {
+                "item": "how-3"
+              }
+            },
+            {
+              "id": "how-3-to-how-4:1",
+              "ref": {
+                "item": "how-4"
+              }
+            }
+          ]
+        },
+        {
+          "id": "how-3-to-how-5",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "how-3-to-how-5:0",
+              "ref": {
+                "item": "how-3"
+              }
+            },
+            {
+              "id": "how-3-to-how-5:1",
+              "ref": {
+                "item": "how-5"
+              }
+            }
+          ]
+        },
+        {
+          "id": "how-1-to-how-6",
+          "color": "slate",
+          "style": "DOTTED",
+          "anchors": [
+            {
+              "id": "how-1-to-how-6:0",
+              "ref": {
+                "item": "how-1"
+              }
+            },
+            {
+              "id": "how-1-to-how-6:1",
+              "ref": {
+                "item": "how-6"
+              }
+            }
+          ]
+        },
+        {
+          "id": "docs-index-to-diagrams",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "docs-index-to-diagrams:0",
+              "ref": {
+                "item": "docs-index"
+              }
+            },
+            {
+              "id": "docs-index-to-diagrams:1",
+              "ref": {
+                "item": "diagrams"
+              }
+            }
+          ]
+        },
+        {
+          "id": "diagrams-to-walkthrough",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "diagrams-to-walkthrough:0",
+              "ref": {
+                "item": "diagrams"
+              }
+            },
+            {
+              "id": "diagrams-to-walkthrough:1",
+              "ref": {
+                "item": "walkthrough"
+              }
+            }
+          ]
+        }
+      ],
+      "textBoxes": [
+        {
+          "id": "router-label",
+          "tile": {
+            "x": -1,
+            "y": 0
+          },
+          "content": "Router",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "tut-label",
+          "tile": {
+            "x": -14,
+            "y": -11
+          },
+          "content": "Tutorial",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "how-label",
+          "tile": {
+            "x": -5,
+            "y": -22
+          },
+          "content": "How-to",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "ref-label",
+          "tile": {
+            "x": -9,
+            "y": -11
+          },
+          "content": "Reference",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "exp-label",
+          "tile": {
+            "x": 1,
+            "y": -11
+          },
+          "content": "Explanation",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "media-label",
+          "tile": {
+            "x": 8,
+            "y": -11
+          },
+          "content": "Diagrams and tour",
+          "fontSize": 0.6,
+          "orientation": "X"
+        }
+      ]
+    },
+    {
+      "id": "evidence-chain",
+      "name": "Evidence chain",
+      "items": [
+        {
+          "id": "files",
+          "tile": {
+            "x": -1,
+            "y": -3
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "manifest",
+          "tile": {
+            "x": -1,
+            "y": -11
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "states",
+          "tile": {
+            "x": -1,
+            "y": -14
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "rows",
+          "tile": {
+            "x": 0,
+            "y": -22
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "flags",
+          "tile": {
+            "x": 0,
+            "y": -25
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "inbox",
+          "tile": {
+            "x": -1,
+            "y": -33
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "verdict",
+          "tile": {
+            "x": -1,
+            "y": -36
+          },
+          "labelHeight": 80
+        },
+        {
+          "id": "noedit",
+          "tile": {
+            "x": 0,
+            "y": -44
+          },
+          "labelHeight": 80
+        }
+      ],
+      "rectangles": [
+        {
+          "id": "src",
+          "color": "slate",
+          "from": {
+            "x": -2,
+            "y": -4
+          },
+          "to": {
+            "x": 1,
+            "y": 1
+          }
+        },
+        {
+          "id": "bind",
+          "color": "color1",
+          "from": {
+            "x": -2,
+            "y": -15
+          },
+          "to": {
+            "x": 1,
+            "y": -7
+          }
+        },
+        {
+          "id": "judge",
+          "color": "color6",
+          "from": {
+            "x": -2,
+            "y": -26
+          },
+          "to": {
+            "x": 2,
+            "y": -18
+          }
+        },
+        {
+          "id": "review",
+          "color": "color2",
+          "from": {
+            "x": -2,
+            "y": -37
+          },
+          "to": {
+            "x": 1,
+            "y": -29
+          }
+        },
+        {
+          "id": "limits",
+          "color": "color4",
+          "from": {
+            "x": -3,
+            "y": -45
+          },
+          "to": {
+            "x": 3,
+            "y": -40
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "id": "files-to-manifest",
+          "description": "sha256",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "files-to-manifest:0",
+              "ref": {
+                "item": "files"
+              }
+            },
+            {
+              "id": "files-to-manifest:1",
+              "ref": {
+                "item": "manifest"
+              }
+            }
+          ]
+        },
+        {
+          "id": "manifest-to-states",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "manifest-to-states:0",
+              "ref": {
+                "item": "manifest"
+              }
+            },
+            {
+              "id": "manifest-to-states:1",
+              "ref": {
+                "item": "states"
+              }
+            }
+          ]
+        },
+        {
+          "id": "states-to-rows",
+          "description": "frozen qhash",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "states-to-rows:0",
+              "ref": {
+                "item": "states"
+              }
+            },
+            {
+              "id": "states-to-rows:1",
+              "ref": {
+                "item": "rows"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rows-to-flags",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "rows-to-flags:0",
+              "ref": {
+                "item": "rows"
+              }
+            },
+            {
+              "id": "rows-to-flags:1",
+              "ref": {
+                "item": "flags"
+              }
+            }
+          ]
+        },
+        {
+          "id": "flags-to-inbox",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "flags-to-inbox:0",
+              "ref": {
+                "item": "flags"
+              }
+            },
+            {
+              "id": "flags-to-inbox:1",
+              "ref": {
+                "item": "inbox"
+              }
+            }
+          ]
+        },
+        {
+          "id": "inbox-to-verdict",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "inbox-to-verdict:0",
+              "ref": {
+                "item": "inbox"
+              }
+            },
+            {
+              "id": "inbox-to-verdict:1",
+              "ref": {
+                "item": "verdict"
+              }
+            }
+          ]
+        },
+        {
+          "id": "verdict-to-noedit",
+          "color": "slate",
+          "anchors": [
+            {
+              "id": "verdict-to-noedit:0",
+              "ref": {
+                "item": "verdict"
+              }
+            },
+            {
+              "id": "verdict-to-noedit:1",
+              "ref": {
+                "item": "noedit"
+              }
+            }
+          ]
+        },
+        {
+          "id": "manifest-to-noedit",
+          "color": "slate",
+          "style": "DOTTED",
+          "anchors": [
+            {
+              "id": "manifest-to-noedit:0",
+              "ref": {
+                "item": "manifest"
+              }
+            },
+            {
+              "id": "manifest-to-noedit:1",
+              "ref": {
+                "item": "noedit"
+              }
+            }
+          ]
+        }
+      ],
+      "textBoxes": [
+        {
+          "id": "src-label",
+          "tile": {
+            "x": -1,
+            "y": 0
+          },
+          "content": "Source",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "bind-label",
+          "tile": {
+            "x": -1,
+            "y": -8
+          },
+          "content": "Binding",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "judge-label",
+          "tile": {
+            "x": -1,
+            "y": -19
+          },
+          "content": "Judgment",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "review-label",
+          "tile": {
+            "x": -1,
+            "y": -30
+          },
+          "content": "Review",
+          "fontSize": 0.6,
+          "orientation": "X"
+        },
+        {
+          "id": "limits-label",
+          "tile": {
+            "x": -2,
+            "y": -41
+          },
+          "content": "Never authorizes",
+          "fontSize": 0.6,
+          "orientation": "X"
+        }
+      ]
+    }
+  ],
+  "icons": [],
+  "colors": [
+    {
+      "id": "color1",
+      "value": "#d1d9ec"
+    },
+    {
+      "id": "color2",
+      "value": "#dcd4ed"
+    },
+    {
+      "id": "color3",
+      "value": "#f2e7c4"
+    },
+    {
+      "id": "color4",
+      "value": "#f1d1ca"
+    },
+    {
+      "id": "color5",
+      "value": "#f5ddc5"
+    },
+    {
+      "id": "color6",
+      "value": "#d0e4ca"
+    },
+    {
+      "id": "color7",
+      "value": "#cde5df"
+    },
+    {
+      "id": "slate",
+      "value": "#80848c"
+    }
+  ]
+}
