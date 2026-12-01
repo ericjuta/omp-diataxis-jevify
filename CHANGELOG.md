@@ -3,6 +3,19 @@
 All notable changes to this project are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- An onboarding documentation set under `docs/`: a tutorial, how-to guides for installs, audits,
+  mixed-mode splits, drift checks and releases, reference pages for the helper, rubrics and package
+  layout, and an explanation of the method. The root README is now a router into it.
+- `dj.bind_host()` so a session that loads `jevify.py` and `diataxis_jevify.py` in separate cells can
+  give the harness the kernel's `judge_batch`, `completion` and `wait`; without it the first sweep
+  failed with `judge submission failed: 'judge_batch'`.
+- Isometric diagrams of the repository, audit path, documentation tree and evidence chain in
+  `docs/diagrams/`, plus a publishable isodia walkthrough in `docs/walkthrough/`.
+
 ## [0.1.1] - 2026-12-01
 
 ### Changed

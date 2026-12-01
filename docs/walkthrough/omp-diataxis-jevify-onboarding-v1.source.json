@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "title": "How omp-diataxis-jevify audits documentation",
+  "articleUrl": "https://github.com/ericjuta/omp-diataxis-jevify",
+  "views": [
+    "overview",
+    "audit-path",
+    "where-the-docs-live",
+    "evidence-chain"
+  ],
+  "steps": [
+    {
+      "id": "start-here",
+      "title": "One plugin, two skills, one helper",
+      "body": "The package is an Oh My Pi plugin: package.json carries the omp field, and OMP discovers two skills under skills/. SKILL.md holds the method-selection and governance rules; reference.md holds the helper API and recipes. Both load the same Python helper, diataxis_jevify.py, which wraps the vendored jevify harness (jv). The vendored diataxis skill ships unchanged from keithpatton/diataxis-agent-skill.",
+      "view": "overview",
+      "component": "skill-main"
+    },
+    {
+      "id": "pick-a-rubric",
+      "title": "Pick one rubric, not a vibe",
+      "body": "An audit starts by declaring scope and choosing one of five frozen rubrics: the two-axis Compass, the anti-pattern sweep, the section-level split plan, doc-to-code drift, or the pre-generation gate. Each rubric is a fixed set of questions with fixed labels, so two runs of the same sweep are comparable.",
+      "view": "audit-path",
+      "component": "rubric"
+    },
+    {
+      "id": "freeze-first",
+      "title": "Freeze the wording before any scoring",
+      "body": "jv.freeze writes the rubric to disk and returns its question hash. Every later row carries that hash, and jv refuses to mix rows judged under different wording. Thresholds come from dj.default_policy and are never tuned after seeing scores.",
+      "view": "audit-path",
+      "component": "freeze"
+    },
+    {
+      "id": "deterministic-first",
+      "title": "Settle what a rule already decides",
+      "body": "Before any model call, scan_docs and doc_units inventory every Markdown file with exact line spans and sha256 hashes, and deterministic_facts settles empty files and pure link indexes without judging them. Only the remaining units reach the judge, through jv.run, which returns rows bound to a receipt with cost, coverage and the served model.",
+      "view": "audit-path",
+      "component": "facts"
+    },
+    {
+      "id": "confirm-in-source",
+      "title": "Confirm every flag in the source",
+      "body": "dj.compass_consistency escalates axis-vs-quadrant contradictions, low confidence and errors; dj.audit_summary reports quadrant balance and keeps unresolved keys separate. Flagged units go into a durable review inbox where each item freezes its exact excerpt and fingerprint, and adjudication records confirmed, overturned or unresolved after the full source span has been read.",
+      "view": "evidence-chain",
+      "component": "inbox"
+    },
+    {
+      "id": "nothing-authorizes-edits",
+      "title": "Scores never authorize edits",
+      "body": "Every summary and review status sets grants_authority to false. Confirmation that a document is mixed-mode is a finding, not permission to split it: restructuring still needs an explicit grant, and a re-audit against the same frozen rubric hash is what proves a split worked.",
+      "view": "evidence-chain",
+      "component": "noedit"
+    },
+    {
+      "id": "find-your-doc",
+      "title": "Find the document for your job",
+      "body": "This repository's own docs follow the framework the skill enforces: a tutorial for the first audit, how-to guides for installs, audits, splits, drift checks and releases, reference pages for the helper API, rubrics and package layout, and an explanation of the method. Start at docs/README.md.",
+      "view": "where-the-docs-live",
+      "component": "docs-index"
+    }
+  ]
+}
