@@ -15,8 +15,9 @@ This repository combines two upstream works under their respective licenses:
    - Diátaxis Agent Skill by Keith Patton
      (https://github.com/keithpatton/diataxis-agent-skill, commit `5b095a5e7aebe77ce4af855809123e12d92b9efd`).
 
-2. **Jevify Python harness and test suite**
+2. **Jevify Python harness, test suite, and packaging**
    (`skills/omp-diataxis-jevify/jevify.py`, `skills/omp-diataxis-jevify/evidence.py`,
-   `skills/omp-diataxis-jevify/workflows.py`, `tests/`, and `setup.sh`):
+   `skills/omp-diataxis-jevify/workflows.py`, `tests/`, `setup.sh`, `package.json`,
+   `CHANGELOG.md`, and `.github/`):
    Licensed under the **MIT License** (Copyright (c) 2026 Eric Juta).
    See `licenses/omp-jevify-LICENSE` for the full license text.

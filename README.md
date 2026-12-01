@@ -16,22 +16,22 @@ unchanged.
 | `tests/test_diataxis_jevify.py` | Offline verification suite covering inventory, fence-aware section splitting, deterministic signals, all 5 frozen rubrics, Compass consistency checks, doc-set balance reporting, durable review inbox drift, and vendor integrity | MIT |
 | `package.json` | Oh My Pi plugin manifest (`omp` field); OMP discovers both skills from `skills/` | MIT |
 | `tests/test_omp_plugin.py` | Plugin packaging checks: manifest, skill layout and frontmatter, no symlinked skills, packed files | MIT |
+| `.github/workflows/ci.yml` | CI: tests on Python 3.10 and 3.14 (Linux and macOS), `setup.sh` install smoke, and a packed-package check | MIT |
+| `CHANGELOG.md` | Release notes | MIT |
 | `setup.sh` | Idempotent installer copying both `omp-diataxis-jevify` and vendored `diataxis` into `~/.agents/skills/` (or a target directory) and running the test suite | MIT |
 
 ## Install in Oh My Pi
 
 ```sh
-omp plugin install 'git+ssh://git@github.com/ericjuta/omp-diataxis-jevify.git#v0.1.0'
+omp plugin install 'git+https://github.com/ericjuta/omp-diataxis-jevify.git#v0.1.1'
 ```
 
-Add `--force` to replace an existing installation. The repository is private, so use the SSH
-form, which clones with your own git credentials. The `git+https://github.com/...` form
-downloads an anonymous GitHub tarball and only works while the repository is public. For a
-local checkout you are editing, run `omp plugin install /path/to/omp-diataxis-jevify` instead; it links the
-directory, so edits apply to new sessions without reinstalling.
+Add `--force` to replace an existing installation. To work on a local checkout, run
+`omp plugin install /path/to/omp-diataxis-jevify` instead; it links the directory, so edits apply
+to new sessions without reinstalling.
 
-The plugin has no extension code, so it needs no OMP SDK peer dependency. Verified with OMP
-19.4.0: both skills are discovered from a linked checkout and from the packed package. Start a new OMP
+The plugin ships skills only, so it needs no OMP SDK peer dependency. Verified with OMP 19.4.0:
+both skills are discovered from a linked checkout and from the packed package. Start a new OMP
 session afterwards, then:
 
 - Ask for the job ("audit this docs folder against Diátaxis", "split this mixed how-to") and
@@ -41,16 +41,20 @@ session afterwards, then:
 
 ## Install for other agents
 
+Claude Code, Codex, Cursor and other agents that read `SKILL.md` folders can use the same two
+skills. `setup.sh` copies them into `~/.agents/skills/` by default, replacing any earlier copy,
+and then runs the test suite:
+
 ```sh
-gh repo clone ericjuta/omp-diataxis-jevify /tmp/omp-diataxis-jevify
-sh /tmp/omp-diataxis-jevify/setup.sh
+git clone https://github.com/ericjuta/omp-diataxis-jevify.git
+sh omp-diataxis-jevify/setup.sh
 ```
 
-To install into a specific skills directory (for example `.claude/skills`, `.codex/skills`,
-or `.cursor/skills`):
+Pass a skills directory to install somewhere else, for example `.claude/skills`,
+`.codex/skills` or `.cursor/skills`:
 
 ```sh
-sh /tmp/omp-diataxis-jevify/setup.sh .claude/skills
+sh omp-diataxis-jevify/setup.sh .claude/skills
 ```
 
 ## Method-first workflow
@@ -73,7 +77,7 @@ sh /tmp/omp-diataxis-jevify/setup.sh .claude/skills
 
 ## Running tests
 
-Requires Python 3.10+ (standard library only, zero external packages):
+Requires Python 3.10 or newer and the standard library only; there are no packages to install:
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -92,4 +96,12 @@ python3 -m unittest discover -s tests -v
   [omp-jevify](https://github.com/ericjuta/omp-jevify) at commit
   `eba98d7865c842106623f59f0e2d6d91112e8854`, licensed under the MIT License
   (`licenses/omp-jevify-LICENSE`).
-- See `LICENSE` for the component license notice.
+- See `LICENSE` for which files fall under which license.
+
+## Contributing
+
+Issues and pull requests are welcome at
+https://github.com/ericjuta/omp-diataxis-jevify. Run the test suite before opening a pull
+request. Files under `skills/diataxis/` and `vendor/diataxis-agent-skill/` are an unmodified
+upstream copy: send changes to them to
+[keithpatton/diataxis-agent-skill](https://github.com/keithpatton/diataxis-agent-skill) instead.

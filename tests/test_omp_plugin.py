@@ -5,6 +5,7 @@ from __future__ import annotations
 import fnmatch
 import json
 from pathlib import Path
+import re
 import subprocess
 import unittest
 
@@ -59,6 +60,17 @@ class OmpPluginPackagingTests(unittest.TestCase):
             path = REPO_ROOT / "skills" / name
             self.assertFalse(path.is_symlink(), f"skills/{name} must not be a symlink")
             self.assertTrue(path.is_dir())
+
+    def test_release_version_is_consistent(self) -> None:
+        # The README install pin and the skill metadata must name the version being released.
+        version = PACKAGE["version"]
+        skill = (REPO_ROOT / "skills" / "omp-diataxis-jevify" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertRegex(skill, rf"(?m)^  version: {re.escape(version)}$")
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        pins = set(re.findall(r"omp-diataxis-jevify\.git#(v[^'\s]+)", readme))
+        self.assertEqual(pins, {f"v{version}"})
+        changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertIn(f"## [{version}]", changelog)
 
     def test_every_tracked_skill_and_license_file_is_packed(self) -> None:
         tracked = subprocess.run(
