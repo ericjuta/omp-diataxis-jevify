@@ -149,6 +149,35 @@ class TestInventoryAndSignals(unittest.TestCase):
         self.assertEqual(len(sec_units), 3)
 
 
+class TestHostBinding(unittest.TestCase):
+    def test_bind_host_gives_jevify_the_kernel_callables(self) -> None:
+        # `%load` imports jevify as a module, so jv.run cannot see the kernel's judge_batch until
+        # dj.bind_host copies it across; without this the first sweep fails with KeyError.
+        module = __import__(dj.jv.__module__)
+        saved = {name: getattr(module, name, None) for name in ("judge_batch", "completion", "wait")}
+        for name in saved:
+            if hasattr(module, name):
+                delattr(module, name)
+
+        def fake_judge(*args, **kwargs):
+            raise AssertionError("not called by this test")
+
+        try:
+            self.assertFalse(hasattr(module, "judge_batch"))
+            self.assertEqual(
+                dj.bind_host(fake_judge),
+                {"judge_batch": True, "completion": False, "wait": False},
+            )
+            self.assertIs(module.judge_batch, fake_judge)
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    if hasattr(module, name):
+                        delattr(module, name)
+                else:
+                    setattr(module, name, value)
+
+
 class TestRubricsConsistencyAndInbox(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()

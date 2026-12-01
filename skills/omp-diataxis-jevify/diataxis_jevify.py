@@ -108,6 +108,24 @@ _EDGE_CASE_NAMES: dict[str, str] = {
 }
 
 
+def bind_host(judge_batch: Any = None, *, completion: Any = None, wait: Any = None) -> dict[str, bool]:
+    """Give the loaded jevify module the host's batch judge, completion and wait callables.
+
+    `%load skill://omp-diataxis-jevify/diataxis_jevify.py` imports jevify as an ordinary module,
+    so the kernel's `judge_batch`, `completion` and `wait` are not in its globals and `jv.run`
+    fails with `judge submission failed: 'judge_batch'`. Call this once after loading:
+
+        dj.bind_host(judge_batch, completion=completion, wait=wait)
+
+    Only the callables you pass are bound; anything omitted keeps its current value. Returns the
+    names that are bound afterwards, so a caller can assert the host is wired.
+    """
+    for name, value in (("judge_batch", judge_batch), ("completion", completion), ("wait", wait)):
+        if value is not None:
+            setattr(_jevify_mod, name, value)
+    return {name: hasattr(_jevify_mod, name) for name in ("judge_batch", "completion", "wait")}
+
+
 def load_reference(name: str) -> str:
     """Read one of the vendored Diátaxis references: quadrants, compass, or anti-patterns."""
     normalized = name.removesuffix(".md").strip().lower()
@@ -835,6 +853,7 @@ class dj:
     COMPASS_TABLE = COMPASS_TABLE
     QUADRANTS = QUADRANTS
     ANTI_PATTERNS = ANTI_PATTERNS
+    bind_host = staticmethod(bind_host)
     load_reference = staticmethod(load_reference)
     scan_docs = staticmethod(scan_docs)
     markdown_sections = staticmethod(markdown_sections)
