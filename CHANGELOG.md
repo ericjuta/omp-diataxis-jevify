@@ -7,8 +7,9 @@ All notable changes to this project are recorded here. Versions follow
 
 ### Added
 
-- `evals/`: a fixed 24-document fixture and two classifier arms (`plain`, `rubric`) with a grader
-  that reports accuracy against intended labels. First run recorded in `evals/README.md`.
+- `evals/`: a fixed 28-document fixture and five arms (`plain`, `rubric`, `antipattern`,
+  `antipattern-chained`, `split`) with a grader that scores each arm against the answer map its
+  question asks. First run recorded in `evals/README.md`.
 - `dj.export_adjudications()` and `dj.adjudications_status()`: review decisions export to a JSON
   ledger that expires when a cited source or the rubric changes. Ledgers never grant edit authority.
 

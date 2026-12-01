@@ -1,10 +1,15 @@
 # Classifier measurement harness
 
-This directory measures how the Diátaxis quadrant classifier actually behaves on a fixed set of
-documents. It answers one question: does the rubric arm, with its Compass wording and deterministic
-pre-checks, label documents better than one bare choice question with no rubric at all? Better is
-not defined by confidence. It is defined by agreement with a label each document was written to
-show.
+This directory measures how the Diátaxis quadrants actually behave on a fixed set of documents. It
+answers three questions, because the fixture holds documents written to answer three different ones:
+
+1. Which quadrant does this document occupy? (`plain` vs `rubric`)
+2. For a page that reads as one quadrant, does it leak another? (`antipattern`, and
+   `antipattern-chained`)
+3. What should each section become when a mixed page is divided? (`split`)
+
+Better is not defined by confidence. It is defined by agreement with a label each document was
+written to show.
 
 Nothing here grants authority. A row is a finding about a document, never permission to edit one.
 
@@ -12,79 +17,79 @@ Nothing here grants authority. A row is a finding about a document, never permis
 
 | File | Purpose |
 |---|---|
-| `fixture.py` | Builds the 24-document set and returns the answer key for each document. |
-| `run.py` | Runs the `plain` and `rubric` arms over the fixture and writes JSONL rows. |
-| `grade.py` | Compares rows with the answer keys; no judge, no network. |
+| `fixture.py` | Builds the 28-document set and returns three answer maps. |
+| `run.py` | Runs five arms over the fixture and writes JSONL rows. |
+| `grade.py` | Compares rows with the answer map each arm's question asks; no judge, no network. |
 
 ## The fixture
 
-`fixture.build(root)` writes 24 small Markdown files under `root/docs/` and writes nothing else.
+`fixture.build(root)` writes 28 small Markdown files under `root/docs/` and writes nothing else.
 The content is fixed: no clock, no randomness, no environment. Two builds produce identical bytes.
 
 | Group | Count | What it is for |
 |---|---|---|
 | Pure quadrants | 18 | Four or five documents per quadrant, each written to sit in exactly one. |
 | Hard cases | (inside the pure set) | A tutorial whose only block is a flag table, a how-to that is one command, a how-to that is a checklist, a reference that is a definition table, an explanation with no procedures, an explanation in question-and-answer form. |
-| Near-miss blends | 4 | A tutorial with a long architecture digression, a how-to that teaches basics first, a reference with narrative history, an explanation with numbered steps. Each is honest content that spans two quadrants. |
+| Near-miss blends | 4 | A tutorial with a long architecture digression, a how-to that teaches basics first, a reference with narrative history, an explanation with numbered steps. Each is honest content that leans to one quadrant and leaks another. |
+| Genuinely mixed | 4 | Two full quadrant sections each: tutorial + reference, explanation + how-to, explanation + how-to, reference + explanation. |
 | Controls | 2 | A link-only index and an empty file. |
 
-`fixture.INTENDED_LABELS` is the designed label of every document, keyed by relative path, and
-`fixture.answer_keys(root)` returns the same mapping after checking the tree is unmodified. The
-six keys are `tutorial`, `how_to`, `reference`, `explanation`, `mixed_mode` and `index_or_meta`.
+Three answer maps, because one vocabulary cannot express all three questions:
 
-One compromise is visible in the answer key. An empty file has no quadrant, and the method's
+- `fixture.INTENDED_LABELS`: the Compass key for every document. A page that leans to one quadrant
+  and leaks another is keyed to its dominant quadrant here, because the Compass has no way to say
+  "mostly a tutorial".
+- `fixture.INTENDED_ANTIPATTERNS`: for the four near-miss blends, the named anti-pattern the leak
+  shows; for the four genuinely mixed pages, `mixed_mode`; every other document, `compliant`.
+- `fixture.INTENDED_SPLITS`: the destination quadrant of each **content** section of the four mixed
+  pages. The title section of each page is deliberately unkeyed: it holds a heading and one framing
+  sentence, so grading it would measure the key rather than the arm.
+
+A test asserts every split key names a section id `dj.doc_units` really builds.
+
+One compromise is visible in the Compass map. An empty file has no quadrant, and the method's
 deterministic rule settles it as `insufficient`; the six-key vocabulary has no such key, so the
 empty control carries `index_or_meta` as a non-quadrant control. `grade.py` does not score it as an
 index hit. It reports the empty file separately and says whether the arm answered `insufficient`.
 
-## The two arms
+## The arms
 
-Both arms see the same 24 documents and answer a single choice question with the six labels.
+| Arm | Question | Rubric |
+|---|---|---|
+| `plain` | which quadrant | none: one choice question, six labels, no descriptions, no signals |
+| `rubric` | which quadrant | `dj.compass_rubric()` through the documented audit path |
+| `antipattern` | which anti-pattern | `dj.antipattern_rubric()` with no quadrant declared |
+| `antipattern-chained` | which anti-pattern | `dj.antipattern_rubric(expected_quadrant=…)` with the true quadrant supplied |
+| `split` | where each section goes | `dj.split_plan_rubric()` over section units of the four mixed pages |
 
-`plain` sends each document as its own state, with one choice question: classify this document into
-one Diátaxis quadrant, with the six labels and no per-label descriptions. No rubric wording, no
-Compass axes, no deterministic pre-checks, no rendered signal line. This is the baseline: what a
-judge does when asked the question and nothing else.
+`rubric` follows [Audit a docs folder](../docs/how-to/audit-a-docs-folder.md): `doc_units` at
+document granularity, `deterministic_facts` settles what a rule decides, `jv.freeze` records the
+question hash, `jv.states` renders each unit, `jv.run` judges the rest.
 
-`rubric` follows [Audit a docs folder](../docs/how-to/audit-a-docs-folder.md):
+`antipattern-chained` is **oracle-chained**: it is handed each document's true quadrant from the
+answer key, so it measures purity detection alone and is not a run anyone could make on a real docs
+folder. The comparison with the unchained arm is the point of having it.
 
-1. `dj.doc_units(root, globs=["docs/**/*.md"], granularity="document")` builds span-bound units.
-2. `dj.compass_rubric()` builds the two-axis Compass rubric plus the quadrant question.
-3. `dj.deterministic_facts(units, Q=Q)` settles the empty file as `insufficient` and the link index
-   as `index_or_meta` without a model call.
-4. `dj.jv.freeze(Q, ...)` records the question hash before any score is seen, so every row carries
-   the wording it answered.
-5. `dj.jv.states(judge_units, dj.render_doc_state)` renders each remaining unit with its file,
-   heading, deterministic signals and the text marked as untrusted data.
-6. `dj.jv.run(states, Q, intent="Diataxis sweep")` judges the rest in one sweep.
+## Run the arms
 
-Rows from `rubric` therefore include the two rule-settled rows, marked `settled_by: rule`.
-
-## Run both arms
-
-Both arms need a host judge, which means an Oh My Pi eval kernel, the same environment the audit
+Every arm needs a host judge, which means an Oh My Pi eval kernel, the same environment the audit
 how-to assumes. Importing `run.py` needs no judge, so `--help` works anywhere.
 
 ```bash
 python3 evals/run.py --help
 python3 evals/run.py --arm both --out /tmp/diataxis.jsonl
+python3 evals/run.py --arm antipattern --out /tmp/diataxis.jsonl
 ```
 
-`run.py` builds the fixture into a temporary directory, writes the answer keys to
-`/tmp/diataxis.jsonl.cases.json`, then appends one JSON line per document per arm to
-`/tmp/diataxis.jsonl`. It also writes `/tmp/diataxis.jsonl.questions.json` (the frozen rubric hash
-for the `rubric` arm) and `/tmp/diataxis.jsonl.receipt.json` (the run receipt).
-
-Flags:
+`run.py` builds the fixture into a temporary directory, writes the three answer maps to
+`<out>.cases.json`, then appends one JSON line per unit per arm. With no host judge bound it writes
+the case file and exits with code 2, saying what is missing; it does not fabricate rows.
 
 | Flag | Meaning |
 |---|---|
-| `--arm plain`, `--arm rubric`, `--arm both` | Which arm to run. Default `both`. |
-| `--out PATH` | JSONL output path; `.jsonl` is appended when missing. Default `results.jsonl` in the current directory. |
+| `--arm plain\|rubric\|antipattern\|antipattern-chained\|split\|both` | Which arm to run. `both` means `plain` and `rubric`. |
+| `--out PATH` | JSONL output path; `.jsonl` is appended when missing. Default `results.jsonl`. |
 | `--root PATH` | Fixture root. When omitted the fixture goes to a temporary directory. |
-
-With no host judge bound, `run.py` writes the case file and exits with code 2, saying what is
-missing; it does not fabricate rows.
 
 If you are in a kernel that loaded the helper with `%load`, bind the judge once before running:
 
@@ -99,70 +104,66 @@ dj.bind_host(judge_batch, completion=completion, wait=wait)
 python3 evals/grade.py /tmp/diataxis.jsonl /tmp/diataxis.jsonl.cases.json
 ```
 
-`grade.py` reads two local files and prints a table with this shape:
-
-```text
-arm            pure    acc    mixed   index  insuff   other  missing  empty
-plain          <hits>/18  <acc>  <hits>/4  <hits>/1  <count>  <count>  <count>  settled|not settled
-rubric         <hits>/18  <acc>  <hits>/4  <hits>/1  <count>  <count>  <count>  settled|not settled
-```
-
-The angle brackets are placeholders, not figures. See [Measured results](#measured-results).
-
-Column meanings:
+Each arm is scored against the map its question asks:
 
 | Column | Meaning |
 |---|---|
-| `pure` | Correct answers over the pure-quadrant documents, always 18 for this fixture. A document with no row counts as a miss. |
-| `acc` | `pure` as a fraction. It describes this fixture, not the classifier in general. |
-| `mixed` | How many of the 4 near-miss blends were labelled `mixed_mode`. |
-| `index` | How many of the 1 link-only index documents were labelled `index_or_meta`. |
-| `insuff` | Answers of `insufficient` outside the empty control. Each is also counted as a miss in `pure`, `mixed` or `index`. |
-| `other` | Answers outside the six keys. Each is also counted as a miss. |
-| `missing` | Documents with no row at all. Each counts as a miss. |
-| `empty` | The empty control. `settled` means the arm answered `insufficient`; `not settled` means it did not. Excluded from every other column. |
+| `score` | correct answers over the documents that question covers. A document with no row is a miss. |
+| `acc` | `score` as a fraction. It describes this fixture, not the classifier in general. |
+| quadrant arms | `blends as mixed_mode` counts the four near-miss blends labelled `mixed_mode`; `index` counts the link index; `empty` says whether the empty file was answered `insufficient`. |
+| `antipattern` arms | `false flags` counts compliant pages labelled with a named anti-pattern, which is the number that decides whether a sweep is usable; `wrong kind` counts a real blend given a different named anti-pattern. |
+| `split` arms | `mis-routed` counts sections sent to the wrong destination. |
 
-Below the table, each arm prints a confusion table: intended label to predicted label, with counts.
-An answer outside the six keys appears there as-is and counts as a miss.
-
-`grade(rows_path, cases_path)` returns the same numbers as a dict, for use from a kernel or a test.
+Below the table each arm prints intended to predicted, plus each false flag and mis-routed section
+by path.
 
 ## Measured results
 
 One run, 2026-12-01, from an Oh My Pi eval kernel with `judge_batch` bound via `dj.bind_host(...)`.
-Python 3.14.6, served model `cloudflare-workers-ai/clef` for every row. Cost: plain $0.0022,
-rubric $0.0056. The fixture was built once into a scratch directory and both arms ran over it:
+Python 3.14.6. Total batch cost of all five arms: about $0.014.
 
 ```text
-documents: 24   rows: 48
+documents: 28   rows: 122
 
-arm            pure    acc    mixed   index  insuff   other  missing  empty
-plain         17/18   0.94      1/4     1/1       0       0        0  not settled
-rubric        18/18   1.00      0/4     1/1       0       0        0  settled
+arm                   question        score    acc  notes
+antipattern           antipattern      22/27   0.81  4 false flags, 1 wrong anti-pattern
+antipattern-chained   antipattern      23/27   0.85  1 false flags, 2 wrong anti-pattern
+plain                 quadrant         21/26   0.81  index 1/1; empty not settled
+rubric                quadrant         23/26   0.88  index 1/1; empty settled
+split                 split             8/8    1.00  0 sections mis-routed
 ```
 
-What this does and does not show:
+What this shows:
 
-- On this fixture all 18 pure documents were labelled correctly by the rubric arm, and 17 of 18 by
-  the plain arm. The plain arm's single miss was the tutorial walkthrough, labelled `how_to`: the
-  text is a sequence of numbered steps with shell blocks, and without a rubric the difference
-  between a lesson and a task procedure is exactly what a bare question does not have.
-- The empty control is the only difference the deterministic layer makes on this fixture. It is a
-  rule, not a judgment, and it is worth one document.
-- **The rubric arm labelled all four near-miss blends by their dominant quadrant**: `tutorial`,
-  `how_to`, `reference` and `explanation`, never `mixed_mode`. So did the plain arm, for three of
-  them. Since the answer key calls those four `mixed_mode` purely because they were written to
-  blend, the honest reading is that both arms said "this reads as a tutorial with a digression",
-  which is a defensible answer, and the key is one opinion about four synthetic documents.
-- 24 synthetic documents cannot estimate accuracy for a real docs folder, and the answer key is
-  this repository's judgment. Treat the table as a wiring proof and a floor, not a quality claim.
+- **The split question is the one this tool answers well.** 8 of 8 content sections routed to the
+  right destination across four mixed pages, every quadrant represented. Routing a section is a
+  concrete question about a span, and that is the shape a model is reliable at.
+- **The Compass question barely separates the arms.** 23/26 against 21/26. The rubric arm's advantage
+  is the plain arm calling one tutorial a how-to and one explanation a how-to.
+- **The chained anti-pattern arm is usable, and the unchained one is not.** Chained: 1 false flag out
+  of 18 compliant pages. Unchained: 4 false flags, all four of them tutorials called
+  `how_to_that_teaches`, because without a declared quadrant the rubric first guesses the document is
+  a how-to and then punishes it for teaching. That is the argument for chaining, measured.
+- **Neither anti-pattern arm is reliable on genuinely mixed pages.** Chained got 2 of 4, calling one
+  `explanation_with_procedures` and one `reference_with_narrative`. Those are not wild: each page
+  really does contain those leaks. But it means the anti-pattern rubric should not be trusted alone
+  to decide a page needs splitting; the section-level split rubric is the right instrument.
 
-Re-run it before citing it; the fixture and the judge both change.
+Caveats that matter:
+
+- 28 synthetic documents cannot estimate accuracy for a real docs folder, and the answer maps are
+  this repository's judgment about text it wrote itself.
+- The `plain` arm is deliberately weak: a floor, not a fair opponent.
+- One shared `clef` model served most rows; a different judge would move these numbers.
+- A model confidence number appears in the rows; it is not used here and is not an accuracy claim.
+
+Re-run before citing; the fixture and the judge both change.
 
 ## Limits worth stating
 
-- 24 documents are enough to expose a gap between arms and nowhere near enough to estimate
-  accuracy for a real docs folder.
-- The answer key is this repository's judgment about synthetic text, not a ground truth.
-- The `plain` arm is deliberately weak. It is a floor, not a fair opponent.
-- A model confidence number appears in the rows; it is not used here and is not an accuracy claim.
+- The fixture is written by the same repository that ships the tool, so it encodes this project's
+  reading of Diátaxis.
+- `antipattern-chained` is oracle-chained by construction and must not be reported as an unassisted
+  result.
+- The `split` arm covers 8 sections, which is enough to catch a routing failure and nowhere near
+  enough to estimate routing accuracy.

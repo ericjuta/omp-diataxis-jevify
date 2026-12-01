@@ -5,7 +5,14 @@ answer the same text, not so the text resembles a real product. `INTENDED_LABELS
 label each document was written to show, and `answer_keys` returns that same mapping for grading.
 
 Composition: 18 documents intended as one pure quadrant (including six deliberate hard cases),
-four near-miss blends that should come back `mixed_mode`, one link-only index, and one empty file.
+four near-miss blends that each carry a named anti-pattern, four genuinely mixed documents that each
+hold two full quadrant sections, one link-only index, and one empty file.
+
+Each document states the answer three different rubrics would give, because one vocabulary cannot
+express all three questions. `INTENDED_LABELS` is the Compass answer (what quadrant a document
+occupies, which a blended document cannot state as one). `INTENDED_ANTIPATTERNS` is the anti-pattern
+answer for the four near-miss blends. `INTENDED_SPLITS` is the section routing for the four mixed
+documents.
 
 One compromise is forced by the shared six-label vocabulary. An empty document has no quadrant,
 and the method's deterministic rule settles it as `insufficient`; the vocabulary has no key for
@@ -567,6 +574,137 @@ history is enough to reconstruct what happened.
 If step 3 shows no change, the event was already applied, and replaying it again is harmless but
 pointless.
 """,
+    # -- Genuinely mixed: two full quadrant sections, each with its own weight --
+    "docs/mixed/onboarding-handbook.md": r"""
+# Onboarding handbook
+
+This page covers two jobs at once, which is why it is here.
+
+## Part 1: Set up a workstation
+
+In this tutorial we will set up a workstation from a bare machine. Follow the steps in order and
+stop if a command fails.
+
+1. Install the toolchain.
+
+   ```bash
+   curl -fsSL https://example.invalid/toolchain.sh | sh
+   ```
+
+2. Confirm the compiler is on the path.
+
+   ```bash
+   cc --version
+   ```
+
+3. Clone the starter project and run its tests.
+
+   ```bash
+   git clone https://example.invalid/starter
+   cd starter && make test
+   ```
+
+You'll notice the test run prints a count and exits. That is the whole lesson: a machine that can
+compile and test is ready for the rest of the week.
+
+## Part 2: Reference for the toolchain
+
+| Command | Purpose | Default |
+| --- | --- | --- |
+| `cc --version` | Print the compiler version | none |
+| `make test` | Run the starter suite | none |
+| `toolchain doctor` | Report missing packages | verbose off |
+| `toolchain repair` | Reinstall missing packages | dry run off |
+
+`toolchain doctor` exits zero when nothing is missing and one otherwise. `toolchain repair` takes no
+arguments and is safe to rerun.
+""",
+    "docs/mixed/release-checklist.md": r"""
+# Release notes for the queue service
+
+Two documents live in this one, and they answer different questions.
+
+## What changed in 2.4
+
+Version 2.4 stopped rewriting the queue index on every append. The old code rewrote the whole index
+so a reader could load it in one call; the new code appends and repairs on read. That trade moves
+work from the writer to the reader, which is correct here because there are many more writes than
+reads.
+
+The retry policy now defaults to three attempts instead of one. The reasoning is in the incident
+review rather than here: one attempt made transient disk errors look like permanent failures.
+
+## How to upgrade
+
+1. Stop the worker.
+
+   ```bash
+   systemctl stop queue-worker
+   ```
+
+2. Back up the index.
+
+   ```bash
+   cp /var/lib/queue/index /var/lib/queue/index.bak
+   ```
+
+3. Install the new package and start the worker.
+
+   ```bash
+   apt-get install queue-service && systemctl start queue-worker
+   ```
+""",
+    "docs/mixed/plugin-guide.md": r"""
+# Plugin guide
+
+## Why plugins exist
+
+A plugin lets one team ship a hook without editing the core. The core calls `prepare`, then
+`handle`, then `finish`; a plugin that skips `finish` still runs, which is deliberate, because a
+half-built plugin is more useful than a broken core. This design predates the current scheduler, and
+it survived the rewrite because the ordering guarantee is the only part plugins rely on.
+
+## How to write one
+
+1. Create the package skeleton.
+
+   ```bash
+   plugin init notes
+   ```
+
+2. Implement `handle` in `notes/plugin.py`.
+
+   ```python
+   def handle(event):
+       return event.with_note("seen")
+   ```
+
+3. Register the plugin and restart the service.
+
+   ```bash
+   plugin register notes && systemctl restart notes
+   ```
+""",
+    "docs/mixed/api-and-rationale.md": r"""
+# Task API and its rationale
+
+## Endpoints
+
+| Method | Path | Body | Returns |
+| --- | --- | --- | --- |
+| `POST` | `/tasks` | `{title, due?}` | the created task |
+| `GET` | `/tasks/:id` | none | one task |
+| `PATCH` | `/tasks/:id` | `{done?}` | the updated task |
+| `DELETE` | `/tasks/:id` | none | `204` |
+
+Every response is JSON except `204`. Unknown fields are rejected with `422`.
+
+## Why the shape is flat
+
+A nested resource would have made `/tasks/:id/subtasks` natural, and it would also have made every
+list call two queries deep. The flat shape keeps one index and one round trip. Subtasks arrived later
+as a `parent` field, which is the compromise this document exists to explain.
+""",
     # -- Control: link-only index ----------------------------------------
     "docs/index.md": r"""
 # Documentation index
@@ -601,14 +739,53 @@ INTENDED_LABELS: dict[str, str] = {
     "docs/explanation/how-retries-fail.md": "explanation",
     "docs/explanation/no-procedures.md": "explanation",  # hard: no procedures at all
     "docs/explanation/faq.md": "explanation",  # hard: question and answer form
-    # Near-miss blends: honest content that spans two quadrants.
-    "docs/tutorial/queue-tutorial-with-architecture.md": "mixed_mode",
-    "docs/how-to/install-with-a-primer.md": "mixed_mode",
-    "docs/reference/schema-with-narrative.md": "mixed_mode",
-    "docs/explanation/replay-with-numbered-steps.md": "mixed_mode",
+    # Near-miss blends: a dominant quadrant plus one digression. The Compass cannot state that as a
+    # single quadrant, so the Compass key is the dominant quadrant and the anti-pattern key names
+    # the leak. `evals/run.py --arm antipattern` asks the question this key answers.
+    "docs/tutorial/queue-tutorial-with-architecture.md": "tutorial",
+    "docs/how-to/install-with-a-primer.md": "how_to",
+    "docs/reference/schema-with-narrative.md": "reference",
+    "docs/explanation/replay-with-numbered-steps.md": "explanation",
+    # Genuinely mixed: two full quadrant sections. The Compass key is the quadrant the first
+    # section occupies, which is arbitrary for a genuinely mixed page; the split key says what each
+    # section should become. `evals/run.py --arm split` asks the question that key answers.
+    "docs/mixed/onboarding-handbook.md": "tutorial",
+    "docs/mixed/release-checklist.md": "explanation",
+    "docs/mixed/plugin-guide.md": "explanation",
+    "docs/mixed/api-and-rationale.md": "reference",
     # Controls.
     "docs/index.md": "index_or_meta",
     EMPTY_CONTROL: "index_or_meta",  # no quadrant; settled as insufficient, scored separately
+}
+
+# The anti-pattern each near-miss blend was written to show, plus the four genuinely mixed pages: a
+# page holding two full quadrant sections is `mixed_mode` by definition of the anti-pattern rubric.
+# Every other document is `compliant`. `dj.antipattern_rubric()` is the rubric that answers this.
+INTENDED_ANTIPATTERNS: dict[str, str] = {
+    "docs/tutorial/queue-tutorial-with-architecture.md": "tutorial_with_explanation",
+    "docs/how-to/install-with-a-primer.md": "how_to_that_teaches",
+    "docs/reference/schema-with-narrative.md": "reference_with_narrative",
+    "docs/explanation/replay-with-numbered-steps.md": "explanation_with_procedures",
+    "docs/mixed/onboarding-handbook.md": "mixed_mode",
+    "docs/mixed/release-checklist.md": "mixed_mode",
+    "docs/mixed/plugin-guide.md": "mixed_mode",
+    "docs/mixed/api-and-rationale.md": "mixed_mode",
+}
+
+# What each content section of a genuinely mixed page should become when the page is split. Keys are
+# `<path>::<section key>` exactly as `dj.doc_units(..., granularity="section")` builds them; a test
+# asserts every key exists. The title section of each page is left out on purpose: it holds a heading
+# and one framing sentence, and grading an opinion about that would measure the key, not the arm.
+# Asked with `dj.split_plan_rubric()`.
+INTENDED_SPLITS: dict[str, str] = {
+    "docs/mixed/onboarding-handbook.md::L5-part-1-set-up-a-workstation": "tutorial",
+    "docs/mixed/onboarding-handbook.md::L32-part-2-reference-for-the-toolchain": "reference",
+    "docs/mixed/release-checklist.md::L5-what-changed-in-2-4": "explanation",
+    "docs/mixed/release-checklist.md::L15-how-to-upgrade": "how_to",
+    "docs/mixed/plugin-guide.md::L3-why-plugins-exist": "explanation",
+    "docs/mixed/plugin-guide.md::L10-how-to-write-one": "how_to",
+    "docs/mixed/api-and-rationale.md::L3-endpoints": "reference",
+    "docs/mixed/api-and-rationale.md::L14-why-the-shape-is-flat": "explanation",
 }
 
 
@@ -644,6 +821,20 @@ def build(root) -> list[str]:
             output.write(document_text(relative))
         written.append(relative)
     return written
+
+
+def answer_maps(root) -> dict[str, dict[str, str]]:
+    """Return the three answer maps, after checking `root` holds this fixture unmodified.
+
+    `quadrant` is the Compass key for every document, `antipattern` names the four documents written
+    to show a named anti-pattern (every other document is `compliant`), and `split` routes the content
+    sections of the four mixed pages.
+    """
+    quadrant = answer_keys(root)
+    # The empty control has no text to find an anti-pattern in, so it is not part of this question.
+    antipattern = {path: INTENDED_ANTIPATTERNS.get(path, "compliant")
+                   for path in quadrant if path != EMPTY_CONTROL}
+    return {"quadrant": quadrant, "antipattern": antipattern, "split": dict(INTENDED_SPLITS)}
 
 
 def answer_keys(root) -> dict[str, str]:
