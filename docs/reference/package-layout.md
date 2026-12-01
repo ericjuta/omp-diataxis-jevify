@@ -20,6 +20,7 @@ field; without it the plugin loads nothing and reports no error.
 | `licenses/omp-jevify-LICENSE` | MIT licence for the harness | MIT |
 | `licenses/diataxis-agent-skill-LICENSE` | CC-BY-SA-4.0 licence for the vendored skill | CC-BY-SA-4.0 |
 | `tests/test_diataxis_jevify.py` | offline behaviour suite | MIT |
+| `evals/` | 28-document labelled fixture, five classifier arms, grader; not packed | MIT |
 | `tests/test_omp_plugin.py` | packaging, front matter and version consistency | MIT |
 | `.github/workflows/ci.yml` | test matrix, `setup.sh` smoke, pack check | MIT |
 | `setup.sh` | copy both skills into a skills directory, then test | MIT |

@@ -27,7 +27,7 @@ The order the guides use: `scan_docs` → `doc_units` → `deterministic_facts` 
 ![Documentation quadrants: router, tutorial, how-to, reference, explanation, diagrams and tour](docs-tree.png)
 
 This set itself follows the framework: one router (`README.md` and this folder's index), one tutorial,
-seven how-to guides, three reference pages, one explanation, plus the diagrams and the walkthrough.
+six how-to guides, three reference pages, one explanation, plus the diagrams and the walkthrough.
 
 ## Evidence chain
 

@@ -6,7 +6,7 @@ It assumes you have a working `omp` command.
 ## Install a tagged release
 
 ```sh
-omp plugin install 'git+https://github.com/ericjuta/omp-diataxis-jevify.git#v0.3.0'
+omp plugin install 'git+https://github.com/ericjuta/omp-diataxis-jevify.git#v0.3.1'
 ```
 
 Add `--force` to replace an existing installation, including one pinned to a different tag.

@@ -47,8 +47,12 @@ In an Oh My Pi session in that folder, run this in an eval cell:
 
 You will see no output. The helper `dj` and the harness `dj.jv` are now loaded.
 
-If you loaded jevify separately first (two `%load` cells), also run `dj.bind_host(judge_batch)`
-so the harness can reach the session's batch judge. The single `%load` above already does it.
+The harness is a module of its own, so it cannot see the session's judge. Bind it once, or the first
+sweep fails with `judge submission failed: 'judge_batch'`:
+
+```python
+dj.bind_host(judge_batch, completion=completion, wait=wait)
+```
 
 ## 3. Inventory the folder
 
@@ -86,9 +90,14 @@ print(dj.compass_consistency(rows))
 print(dj.audit_summary(rows))
 ```
 
-The consistency list should be empty for these two. The summary shows `tutorial` and
-`explanation` as `missing_quadrants` — the set has no lesson and no reasoning page, which is a
-property of the folder, not a fault in either file.
+The consistency list is not empty, and the reason is not about either label. A stock host does not
+report which model served an answer, so every row carries `provenance_unknown` and
+`compass_consistency` lists it; `jv.pilot_check` ignores that reason for the same reason. Read the
+other reasons in each entry.
+
+`missing_quadrants` counts only rows whose `quadrant` cleared `min_confidence`; anything weaker is
+listed in `unresolved_keys` instead. With two short files that threshold decides whether a quadrant
+looks present, so read the summary beside the rows rather than as a verdict on the folder.
 
 Every row is a finding to confirm against the source, not a graded answer. The confidence value is
 the judge's own probability for its label; `min_confidence` only sets how much uncertainty is
@@ -113,8 +122,8 @@ The widget emerged from a need to describe sizes without units.
 EOF
 ```
 
-Re-run step 3 and step 4 with `globs=["*.md"]` on `doc_units`. `guide.md` is flagged `mixed_mode`
-by the summary, and appears in `dj.compass_consistency(rows)`.
+Re-run step 3 and step 4 with `globs=["*.md"]` on `doc_units`. `guide.md` comes back `mixed_mode`,
+appears in `dj.compass_consistency(rows)`, and the summary lists it in `unresolved_keys`.
 
 Now read the flagged span yourself — open the file — and record the decision:
 

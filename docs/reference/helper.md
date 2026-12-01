@@ -20,7 +20,7 @@ import diataxis_jevify as dj
 
 | Symbol | Purpose |
 |---|---|
-| `dj.bind_host(judge_batch, *, completion=None, wait=None)` | Copy the session's batch judge (and optionally `completion`/`wait`) into the loaded `jevify` module. Needed when jevify was loaded in a separate cell. Returns `{name: bound}` for each of the three. |
+| `dj.bind_host(judge_batch, *, completion=None, wait=None)` | Copy the session's batch judge (and optionally `completion`/`wait`) into the loaded `jevify` module. `%load` cannot do this itself: the harness is a module and cannot see the session namespace, so call it once after loading. Returns `{name: bound}` for each of the three. |
 
 ## Constants
 

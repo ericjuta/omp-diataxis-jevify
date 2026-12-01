@@ -58,12 +58,17 @@ manifest = jv.extraction(judge_units, states, outcomes=report, root=ROOT)
 qhash = jv.freeze(Q, "/tmp/diataxis-compass-q.json")
 policy = dj.default_policy(Q)
 
-# On Oh My Pi: pilot first with jv.sample + jv.run + jv.pilot_check, then sweep jv.remaining.
-# On any host with drained/external structured answers: bind with jv.adopt(..., extraction=manifest).
-# rows = jv.adopt(answers_by_key, states, Q, extraction=manifest)
-# flags = jv.flag(rows, report=report)
-# contradictions = dj.compass_consistency(rows)
-# summary = dj.audit_summary(list(rows) + settled_rows)
+# On Oh My Pi: dj.bind_host(judge_batch), then pilot with jv.sample + jv.run + jv.pilot_check.
+# jv.remaining() narrows the states, so build a second manifest for the sweep subset; jv.run refuses
+# a manifest whose state IDs do not match the states it is handed.
+sample = jv.sample(states, n=min(10, len(states)))
+pilot_rows = await jv.run(sample, Q, intent="Diataxis pilot")
+todo, reused = jv.remaining(states, pilot_rows, Q)
+todo_manifest = jv.extraction({uid: judge_units[uid] for uid in todo}, todo, outcomes=report, root=ROOT)
+sweep_rows = await jv.run(todo, Q, intent="Diataxis sweep", extraction=todo_manifest)
+flags = jv.flag(sweep_rows, report=report)
+contradictions = dj.compass_consistency(list(reused) + list(sweep_rows) + settled_rows)
+summary = dj.audit_summary(list(reused) + list(sweep_rows) + settled_rows)
 ```
 
 Read every file in `contradictions`, `summary["unresolved_keys"]`, and `flags` before
@@ -138,7 +143,10 @@ Before authoring new documentation from an ambiguous or broad prompt, apply
 ## Runtime notes (Oh My Pi vs Perplexity Computer / Claude Code / Codex)
 
 - **Oh My Pi:** Supports `%load skill://omp-diataxis-jevify/diataxis_jevify.py`, native
-  `jv.run` / `judge_batch()`, and `jv.adopt` if OMP's `jevify-notice` fires.
+  `jv.run` / `judge_batch()`, and `jv.adopt` if OMP's `jevify-notice` fires. `%load` runs the module
+  as a separate module, so it cannot see the session's `judge_batch`; call
+  `dj.bind_host(judge_batch, completion=completion, wait=wait)` once after loading or `jv.run` fails
+  with `judge submission failed: 'judge_batch'`.
 - **Perplexity Computer / Claude Code / Codex:** Import `diataxis_jevify.py` directly from
   Python for zero-dependency deterministic inventory, signal extraction, Compass validation,
   balance summaries, and durable `jv.review_queue` tracking. For bulk semantic classification

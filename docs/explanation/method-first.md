@@ -19,11 +19,12 @@ conclusion to act on.
 
 ## What a confidence number is not
 
-The confidence on a row is the judge's own probability for the label it just picked. It is not a
-calibrated accuracy figure, and nothing in this repository measures whether a quadrant label is
-correct: there is no labelled corpus, no scoring run, and no threshold that turns a probability into
-a quality claim. The properties this repo does measure are the deterministic ones: source hashes,
-line spans, coverage of the set, and the frozen state digests that bind a row to its input.
+The confidence on a row is the judge's own probability for the label it just picked, not a calibrated
+accuracy figure. `evals/` holds a 28-document labelled fixture and scores five arms against it, and
+that is the only place this repository compares a label with an intended one; the numbers estimate
+nothing about a real docs folder, and no threshold turns a probability into a quality claim. What
+holds without a run are the deterministic properties: source hashes, line spans, coverage of the set,
+and the frozen state digests that bind a row to its input.
 
 So report findings with the evidence that supports them, the span a reader can open and the signal
 they can check. Never present a confidence number as if it were accuracy, and never sort documents

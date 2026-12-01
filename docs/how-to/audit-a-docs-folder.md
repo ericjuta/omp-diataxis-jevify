@@ -56,14 +56,18 @@ Build the manifest once from every unit, then submit only the states you have no
 
 ```python
 states = dj.jv.states(judge_units, dj.render_doc_state, report=report)
-manifest = dj.jv.extraction(judge_units, states, outcomes=report, root=".")
 todo, reused = dj.jv.remaining(states, pilot_rows, Q)
-new_rows = await dj.jv.run(todo, Q, intent="Diataxis sweep", extraction=manifest)
+# A run checks its manifest against the states it is handed, so the subset needs its own manifest.
+todo_units = {uid: judge_units[uid] for uid in todo}
+todo_manifest = dj.jv.extraction(todo_units, todo, outcomes=report, root=".")
+new_rows = await dj.jv.run(todo, Q, intent="Diataxis sweep", extraction=todo_manifest)
 rows = list(reused) + list(new_rows) + settled_rows
 ```
 
 Combining the pilot rows with the sweep is a splice of two runs under the same frozen hash. Say so
-in the report; do not present it as one run.
+in the report; do not present it as one run. The combined list has no receipt of its own, so a review
+inbox binds to the run that produced the rows it names — `new_rows` with `todo_manifest` — not to the
+combined list.
 
 ## Verify invariants, then read
 
@@ -87,7 +91,7 @@ and the confidence it carries is the judge's own probability for its label.
 ```python
 flagged = [r["id"] for r in dj.jv.flag(new_rows, report=report) if "error" not in r]
 dj.open_review_inbox(
-    "/tmp/diataxis-inbox", manifest, rows,
+    "/tmp/diataxis-inbox", todo_manifest, new_rows,
     Q=Q, policy=policy, question="quadrant", root=".", keys=flagged,
 )
 ```

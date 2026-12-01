@@ -3,7 +3,7 @@ name: omp-diataxis-jevify
 description: "Diátaxis rubric-first documentation classification, doc-set auditing, anti-pattern detection, mixed-mode split planning, and doc-to-contract drift review built on omp-jevify (jv) and vendoring keithpatton/diataxis-agent-skill. Enforces quadrant purity across tutorials, how-to guides, reference, and explanation with deterministic pre-checks, frozen rubrics, source-bound review inboxes, and refusal-as-success. Use when auditing a docs folder, classifying docs by Diátaxis quadrant, restructuring mixed-mode docs, checking documentation drift against code, or gating new doc generation."
 license: CC-BY-SA-4.0
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   upstream_jevify: https://github.com/ericjuta/omp-jevify/tree/main/skills/jevify
   upstream_diataxis: https://github.com/keithpatton/diataxis-agent-skill
 ---
@@ -82,9 +82,12 @@ jv = dj.jv
 `diataxis_jevify.py` needs only the Python standard library and works offline for inventory,
 signal extraction, rubric construction, `jv.freeze`, `jv.extraction`, `jv.policy`,
 `jv.adopt`, `jv.flag`, `dj.compass_consistency`, `dj.audit_summary`, and durable
-`jv.review_queue` adjudication. On Oh My Pi, judge with `jv.run` or bind `judge_batch()`
-via `jv.adopt`. On hosts without `judge_batch()`, either read small sets directly or bind
-structured batch-classifier output via `jv.adopt`.
+`jv.review_queue` adjudication.
+
+Judging needs the session's batch judge, and `%load` cannot wire it: the harness is a module of its
+own, so call `dj.bind_host(judge_batch, completion=completion, wait=wait)` once after loading, or the
+first `jv.run` fails with `judge submission failed: 'judge_batch'`. On a host with no judge, read
+small sets directly or bind structured answers with `jv.adopt`.
 
 Read [reference.md](reference.md) on demand for full helper APIs and runnable recipes.
 

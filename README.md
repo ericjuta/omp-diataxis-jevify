@@ -14,8 +14,9 @@ Two questions have answers outside the prose, so start with them.
   decides it, and returns `supported`, `contradicted`, `stale` or `insufficient` at one snapshot.
   Record the commit the check ran against alongside the finding.
 - **Coverage.** `audit_summary()['missing_quadrants']` names the quadrants no document in the
-  set occupies. A docs folder with no explanation page, or no reference at all, is a gap you can see
-  without reading every file.
+  set occupies, counting only rows whose label cleared `min_confidence`; weaker rows land in
+  `unresolved_keys` and are a gap to read, not a gap to report. A docs folder with no explanation
+  page, or no reference at all, is a gap you can see without reading every file.
 
 Both have runnable procedures: [Check docs for drift](docs/how-to/check-docs-for-drift.md) and
 [Audit a docs folder](docs/how-to/audit-a-docs-folder.md).
@@ -35,7 +36,7 @@ from the helper reports `grants_authority: False`.
 ## Install
 
 ```sh
-omp plugin install 'git+https://github.com/ericjuta/omp-diataxis-jevify.git#v0.3.0'
+omp plugin install 'git+https://github.com/ericjuta/omp-diataxis-jevify.git#v0.3.1'
 ```
 
 Add `--force` to replace an existing installation, or pass a local path to link a checkout. Other

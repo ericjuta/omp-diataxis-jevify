@@ -87,7 +87,7 @@ the case file and exits with code 2, saying what is missing; it does not fabrica
 
 | Flag | Meaning |
 |---|---|
-| `--arm plain\|rubric\|antipattern\|antipattern-chained\|split\|both` | Which arm to run. `both` means `plain` and `rubric`. |
+| `--arm plain\|rubric\|antipattern\|antipattern-chained\|split\|both` | Which arm to run. `both` is the default and runs all five. |
 | `--out PATH` | JSONL output path; `.jsonl` is appended when missing. Default `results.jsonl`. |
 | `--root PATH` | Fixture root. When omitted the fixture goes to a temporary directory. |
 

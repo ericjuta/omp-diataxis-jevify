@@ -69,8 +69,9 @@ classification and confirm the target before generating.
 
 `dj.deterministic_facts` fills answers without a judge only in these cases:
 
-- empty text — every choice question gets `insufficient`, every bool gets `0.0`, when the rubric has
-  those labels;
+- empty text — every choice question gets `insufficient` and every bool gets `0.0`, when the rubric
+  has those labels. A score question has no such filler, so a rubric that carries one
+  (`antipattern_rubric`) sends an empty unit to the judge anyway and names it in `report["missing"]`;
 - a link-only index for the Compass rubric — `cognition` / `application` / `index_or_meta`;
 - a link-only index for the split-plan rubric — `keep_as_index` and `extract_to_new_doc = 0.0`.
 

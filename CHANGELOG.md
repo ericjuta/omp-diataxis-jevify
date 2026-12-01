@@ -3,6 +3,36 @@
 All notable changes to this project are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-01
+
+### Fixed
+
+- The audit how-to and `reference.md` recipe failed as written: `jv.remaining()` narrows the states,
+  and `jv.run` refuses an extraction manifest whose state IDs do not match the states it is handed,
+  with `extraction does not match the submitted states or source`. Both now build a second manifest
+  for the sweep subset, and the review inbox binds to the sweep rows rather than to the combined list,
+  which has no receipt of its own.
+- Docs claimed the single `%load` wires the session's `judge_batch`. It cannot: the harness is a
+  module and cannot see the session namespace, so the tutorial, `SKILL.md` and `reference.md` now call
+  `dj.bind_host(judge_batch, completion=completion, wait=wait)` after loading.
+- The tutorial said the consistency list would be empty for two clean documents. Every row on a stock
+  host carries `provenance_unknown`, so the list is never empty; the text now says that and reads the
+  remaining reasons. `missing_quadrants` counts only labels above `min_confidence`, which the tutorial
+  and README now state instead of presenting it as a verdict on the folder.
+- `evals/README.md` and `run.py` described `--arm both` as `plain` plus `rubric`; it runs all five
+  arms, and is the default.
+
+### Changed
+
+- `docs/explanation/method-first.md` said nothing in the repository measures a quadrant label against
+  an intent. `evals/` does exactly that on a 28-document fixture, so the paragraph now says which
+  claim the numbers do and do not support.
+- `docs/reference/rubrics.md` said an empty file settles every question. It settles choice and bool
+  questions only, so a rubric carrying a score question (`antipattern_rubric`) still judges an empty
+  unit and names it in `report["missing"]`.
+- `docs/diagrams/README.md` counted seven how-to guides; there are six.
+  `docs/reference/package-layout.md` lists `evals/`.
+
 ## [0.3.0] - 2026-12-01
 
 ### Added
@@ -64,6 +94,7 @@ All notable changes to this project are recorded here. Versions follow
   [keithpatton/diataxis-agent-skill](https://github.com/keithpatton/diataxis-agent-skill) at
   `5b095a5e`.
 
+[0.3.1]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.1.0...v0.1.1

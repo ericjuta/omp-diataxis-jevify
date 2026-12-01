@@ -200,9 +200,9 @@ def _write_rows(out: Path, arm: str, rows: list[dict]) -> None:
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run the plain and rubric classifier arms over the Diátaxis fixture.")
+        description="Run the Diátaxis classifier arms over the fixed fixture.")
     parser.add_argument("--arm", choices=(*ARMS, "both"), default="both",
-                        help="which arm to run (default: both)")
+                        help="which arm to run (default: both, meaning every arm)")
     parser.add_argument("--out", default="results.jsonl",
                         help="JSONL path for one row per document per arm (default: results.jsonl)")
     parser.add_argument("--root", default=None,
