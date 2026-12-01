@@ -74,7 +74,7 @@ In Perplexity Computer, Claude Code, Codex, or plain Python:
 
 ```python
 import sys
-sys.path.insert(0, "/path/to/diataxis-jevify/skills/diataxis-jevify")
+sys.path.insert(0, "/path/to/omp-diataxis-jevify/skills/diataxis-jevify")
 import diataxis_jevify as dj
 jv = dj.jv
 ```

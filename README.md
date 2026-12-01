@@ -1,4 +1,4 @@
-# diataxis-jevify
+# omp-diataxis-jevify
 
 A Diátaxis rubric-oriented documentation auditing, classification, restructuring, and drift
 skill derived from [ericjuta/omp-jevify](https://github.com/ericjuta/omp-jevify/tree/main/skills/jevify)
@@ -17,15 +17,15 @@ unchanged.
 ## Quick install
 
 ```sh
-gh repo clone ericjuta/diataxis-jevify /tmp/diataxis-jevify
-sh /tmp/diataxis-jevify/setup.sh
+gh repo clone ericjuta/omp-diataxis-jevify /tmp/omp-diataxis-jevify
+sh /tmp/omp-diataxis-jevify/setup.sh
 ```
 
 To install into a specific skills directory (for example `.claude/skills`, `.codex/skills`,
 or `.cursor/skills`):
 
 ```sh
-sh /tmp/diataxis-jevify/setup.sh .claude/skills
+sh /tmp/omp-diataxis-jevify/setup.sh .claude/skills
 ```
 
 ## Method-first workflow
