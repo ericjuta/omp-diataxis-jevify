@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Diátaxis Agent Skill"
+message: "If you use this skill, please cite it as below."
+type: software
+authors:
+  - name: "Keith Patton"
+license: CC-BY-SA-4.0
+repository-code: "https://github.com/keithpatton/diataxis-agent-skill"
+url: "https://github.com/keithpatton/diataxis-agent-skill"
+abstract: >-
+  An agent skill that enables AI agents to classify, validate, generate, 
+  and audit documentation using the Diátaxis framework. Enforces quadrant 
+  purity across tutorials, how-to guides, reference, and explanation.
+keywords:
+  - documentation
+  - diataxis
+  - agent-skills
+  - ai-agents
+  - technical-writing
+references:
+  - type: website
+    title: "Diátaxis"
+    authors:
+      - family-names: Procida
+        given-names: Daniele
+    url: "https://diataxis.fr"
+    notes: >-
+      The Diátaxis framework is the work of Daniele Procida. This skill 
+      encodes the framework for use by AI agents. The authoritative source 
+      is diataxis.fr.
+  - type: software
+    title: "Diátaxis Documentation Framework"
+    authors:
+      - family-names: Procida
+        given-names: Daniele
+    repository-code: "https://github.com/evildmp/diataxis-documentation-framework"
+    license: CC-BY-SA-4.0

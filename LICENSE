@@ -1,0 +1,22 @@
+# Component Licensing Notice
+
+This repository combines two upstream works under their respective licenses:
+
+1. **Diátaxis-derived documentation, skill instructions, rubrics, and vendored Diátaxis references**
+   (`vendor/diataxis-agent-skill/`, `skills/diataxis-jevify/SKILL.md`,
+   `skills/diataxis-jevify/reference.md`, `skills/diataxis-jevify/references/`, and the
+   Diátaxis taxonomy definitions inside `skills/diataxis-jevify/diataxis_jevify.py`):
+   Licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)**.
+   See `licenses/diataxis-agent-skill-LICENSE` for the full license text.
+
+   Attribution:
+   - Diátaxis framework by Daniele Procida (https://diataxis.fr,
+     https://github.com/evildmp/diataxis-documentation-framework).
+   - Diátaxis Agent Skill by Keith Patton
+     (https://github.com/keithpatton/diataxis-agent-skill, commit `5b095a5e7aebe77ce4af855809123e12d92b9efd`).
+
+2. **Jevify Python harness and test suite**
+   (`skills/diataxis-jevify/jevify.py`, `skills/diataxis-jevify/evidence.py`,
+   `skills/diataxis-jevify/workflows.py`, `tests/`, and `setup.sh`):
+   Licensed under the **MIT License** (Copyright (c) 2026 Eric Juta).
+   See `licenses/omp-jevify-LICENSE` for the full license text.
