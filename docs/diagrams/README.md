@@ -1,9 +1,9 @@
 # Diagrams
 
 Four isometric views of the repository, rendered with
-[isodia](https://github.com/ericjuta/isodia-mcp). They ship with tag `v0.2.0`, the release that added
-this documentation set. The package layout is the part most likely to move first, so the repository
-map goes stale first.
+[isodia](https://github.com/ericjuta/isodia-mcp). They were introduced in `v0.2.0` with this
+documentation set; the refresh after `v0.3.1` added the `evals/` harness to the repository map. The
+package layout is the part most likely to move first, so the repository map goes stale first.
 
 ## Repository map
 
@@ -12,7 +12,9 @@ map goes stale first.
 `package.json` declares the plugin; `SKILL.md` carries the method and links `reference.md`; both load
 `diataxis_jevify.py`, which wraps `jevify.py` and its vendored siblings. The vendored references and
 `skills/diataxis/` are an unmodified upstream copy (dotted edges). `tests/` imports the helper, `ci.yml`
-runs the tests, and `setup.sh` copies the skills and runs the same suite.
+runs the tests, and `setup.sh` copies the skills and runs the same suite. `evals/` imports the same
+helper and scores it against a fixed labelled fixture; it sits outside the npm package, and the edge
+from it into the helper loop is real, so the picture shows it rather than hiding it.
 
 ## Audit path
 
@@ -40,9 +42,13 @@ the point of the design — the chain ends at "no edit authority", not at a rewr
 ## Regenerating
 
 The model is `omp-diataxis-jevify-onboarding.isoflow.json` and the views are stored in the isodia
-project `omp-diataxis-jevify-onboarding`. To regenerate, rebuild each view with `build_diagram` (ids are
-already unique per view), then `render_diagram` at width 1600 as PNG. The stored model keeps items,
-tiles and connectors only, so a re-render that changes routing or icons leaves the JSON byte-identical.
+project `omp-diataxis-jevify-onboarding`. A node that lands after the views were drawn is added with
+`edit_diagram` (`add_item`, then `connect`) rather than a rebuild, which keeps every other tile where
+it was: that is how `evals/` joined the repository map, at revision 12 of the stored project. Then
+`render_diagram` every view at width 1600 as PNG and write the stored model with
+`export_project standalone:false` — never the REST export, which embeds icon artwork. The stored model
+keeps items, tiles and connectors only, so a re-render that changes routing or icons leaves the JSON
+byte-identical.
 
 The walkthrough in [`../walkthrough/`](../walkthrough/README.md) publishes the same model, so a model
 change needs the publication re-prepared with `scripts/prepare-walkthrough.ts`.

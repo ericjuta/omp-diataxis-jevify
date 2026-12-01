@@ -320,6 +320,12 @@
         "name": "No edit authority",
         "description": "<p>grants_authority is always false</p>",
         "icon": "firewall"
+      },
+      {
+        "id": "evals",
+        "name": "evals/",
+        "description": "<p>Fixture, classifier arms and offline grading</p>",
+        "icon": "chart"
       }
     ],
     "views": [
@@ -420,6 +426,14 @@
             "tile": {
               "x": 1,
               "y": -3
+            },
+            "labelHeight": 80
+          },
+          {
+            "id": "evals",
+            "tile": {
+              "x": 1,
+              "y": -6
             },
             "labelHeight": 80
           }
@@ -675,6 +689,24 @@
                 "id": "setup-to-skill-main:1",
                 "ref": {
                   "item": "skill-main"
+                }
+              }
+            ]
+          },
+          {
+            "id": "evals-to-dj",
+            "color": "slate",
+            "anchors": [
+              {
+                "id": "evals-to-dj:0",
+                "ref": {
+                  "item": "evals"
+                }
+              },
+              {
+                "id": "evals-to-dj:1",
+                "ref": {
+                  "item": "dj"
                 }
               }
             ]
