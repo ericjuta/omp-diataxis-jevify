@@ -406,7 +406,7 @@ def deterministic_facts(
 ) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     """Run deterministic pre-checks via jv.facts before invoking any semantic judge.
 
-    Returns `(remaining_units, settled_rows, report)` from `jv.facts`:
+    Returns `(judge_units, settled_rows, report)` from `jv.facts`:
     - Attaches deterministic Diátaxis structural facts to every unit.
     - When `Q` is supplied (for example `compass_rubric()`), settles empty documents
       and pure link indexes without model calls by filling every question in `Q`.

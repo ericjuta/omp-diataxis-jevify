@@ -29,8 +29,9 @@ The order the guides use: `scan_docs` → `doc_units` → `deterministic_facts` 
 
 ![Documentation quadrants: router, tutorial, how-to, reference, explanation, diagrams and tour](docs-tree.png)
 
-This set itself follows the framework: one router (`README.md` and this folder's index), one tutorial,
-six how-to guides, three reference pages, one explanation, plus the diagrams and the walkthrough.
+This set itself follows the framework: three router pages (`README.md`, `diagrams/README.md` and
+`walkthrough/README.md`), one tutorial, eight how-to guides, three reference pages and one
+explanation. The quadrant split describes how the pages are written; it is not a quality score.
 
 ## Evidence chain
 
@@ -42,14 +43,5 @@ the point of the design — the chain ends at "no edit authority", not at a rewr
 
 ## Regenerating
 
-The model is `omp-diataxis-jevify-onboarding.isoflow.json` and the views are stored in the isodia
-project `omp-diataxis-jevify-onboarding`. A node that lands after the views were drawn is added with
-`edit_diagram` (`add_item`, then `connect`) rather than a rebuild, which keeps every other tile where
-it was: that is how `evals/` joined the repository map, at revision 12 of the stored project. Then
-`render_diagram` every view at width 1600 as PNG and write the stored model with
-`export_project standalone:false` — never the REST export, which embeds icon artwork. The stored model
-keeps items, tiles and connectors only, so a re-render that changes routing or icons leaves the JSON
-byte-identical.
-
-The walkthrough in [`../walkthrough/`](../walkthrough/README.md) publishes the same model, so a model
-change needs the publication re-prepared with `scripts/prepare-walkthrough.ts`.
+The model and the commands that redraw these pictures are in
+[Regenerate the diagrams](../how-to/regenerate-diagrams.md).

@@ -3,6 +3,22 @@
 All notable changes to this project are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Two index pages no longer carry runnable procedure. `docs/diagrams/README.md` and
+  `docs/walkthrough/README.md` are routers again; their regeneration and reader instructions moved
+  into `docs/how-to/regenerate-diagrams.md` and `docs/how-to/run-the-walkthrough.md`, which the
+  `docs/README.md` table now routes to.
+- `docs/reference/package-layout.md` separates packed files from repo-only paths. The old table listed
+  `docs/`, `tests/`, `evals/`, `setup.sh` and `.github/` as if they shipped; the packed table now
+  matches `npm pack --dry-run --json` exactly (23 files).
+- `docs/reference/helper.md` words `markdown_sections` as returning a list, names
+  `deterministic_facts`' first value `judge_units` (matching the guides and `evals/`), and states the
+  `doc_units`, `review_questions` and `report["counts"]` shapes its prose only implied. The
+  `diataxis_jevify.py` docstring now uses the same name.
+
 ## [0.3.2] - 2026-12-01
 
 ### Added

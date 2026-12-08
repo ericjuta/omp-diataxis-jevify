@@ -36,10 +36,10 @@ import diataxis_jevify as dj
 | Symbol | Returns |
 |---|---|
 | `dj.scan_docs(root, globs=None, *, skip_dirs=DEFAULT_SKIP_DIRS)` | sorted POSIX relative Markdown paths |
-| `dj.markdown_sections(text)` | fence-aware sections: `{key, level, heading, line, end_line, text}` |
+| `dj.markdown_sections(text)` | `list[dict]`, one fence-aware section each: `{key, level, heading, line, end_line, text}` |
 | `dj.diataxis_signals(text, *, path=None)` | deterministic counters, listed below |
 | `dj.doc_units(root, paths=None, *, granularity="document"\|"section", globs=None)` | unit id → `{file, line, end_line, heading, sha256, text, signals}` |
-| `dj.deterministic_facts(units, *, Q=None)` | `(remaining_units, settled_rows, report)` via `jv.facts` |
+| `dj.deterministic_facts(units, *, Q=None)` | `(judge_units, settled_rows, report)` via `jv.facts` |
 | `dj.render_doc_state(unit)` | the state text `jv.states` submits, with an untrusted-data frame |
 | `dj.load_reference(name)` | text of the vendored `quadrants`, `compass` or `anti-patterns` reference |
 
@@ -116,15 +116,26 @@ entries do not match the review identity it was written under.
 | `dj.jv.sample(states, n=60, *, seed=None)` | a reproducible pilot subset |
 | `dj.jv.pilot_check(rows, Q, *, max_flag_rate=0.4, max_band_rate=0.4)` | `proceed`, `use_direct` or `too_small` |
 | `dj.jv.flag(rows, rule=None, *, report=None)` | rows needing a source read: errors, incomplete coverage, truncation, unknown provenance |
-| `dj.jv.review_questions(path, *, Q, root=None, limit=5)` | open review items with binding fingerprints |
+| `dj.jv.review_questions(path, *, Q, root=None, limit=5)` | `{bindings, open, questions, stale}` bundle of open items with binding fingerprints |
 | `dj.jv.adjudicate(path, decisions, *, Q, reviewer, root=None)` | append confirmed, overturned or unresolved decisions |
 | `dj.jv.review_status(path, *, Q, root=None)` | settlement, drift and `grants_authority` |
 
 ## Return shapes
 
 `doc_units` returns a dict keyed by unit id: a document id is the relative path; a section id is
-`<path>::L<line>-<slug>`. `deterministic_facts` returns `(judge_units, settled_rows, report)` where
-`report` has `check_errors`, `settle_errors`, `missing` and `counts`.
+`<path>::L<line>-<slug>`. Each value carries `file`, `line`, `end_line`, `heading`, `sha256`, `text`
+and `signals`.
+
+`markdown_sections` returns a list of section dicts, not one mapping, so iterate it:
+
+```python
+[{"key": "L1-helper-api", "level": 1, "heading": "Helper API",
+  "line": 1, "end_line": 5, "text": "# Helper API\n..."}, ...]
+```
+
+`deterministic_facts` returns `(judge_units, settled_rows, report)` where `report` has
+`check_errors`, `settle_errors`, `missing` and `counts` (`units`, `judged`, `settled`,
+`check_errors`, `settle_errors`, `missing`).
 
 `jv.run` returns a list subclass carrying `.receipt`: `units`, `ok`, `errors`, `cost`,
 `cost_kind`, `billing`, `served_models`, `host_counts`, `qhash` and `elapsed`.

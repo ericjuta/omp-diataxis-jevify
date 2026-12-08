@@ -17,6 +17,8 @@ Find the page that matches what you are doing.
 | Understand why the method works this way | [Method before judgment](explanation/method-first.md) |
 | See the repository as a picture | [Diagrams](diagrams/README.md) |
 | Take the guided tour of the audit path | [Walkthrough](walkthrough/README.md) |
+| Run or publish that tour | [Run the walkthrough](how-to/run-the-walkthrough.md) |
+| Regenerate the repository pictures | [Regenerate the diagrams](how-to/regenerate-diagrams.md) |
 
 ## What this project is
 
