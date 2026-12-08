@@ -36,7 +36,7 @@ from the helper reports `grants_authority: False`.
 ## Install
 
 ```sh
-omp plugin install 'git+https://github.com/ericjuta/omp-diataxis-jevify.git#v0.3.2'
+omp plugin install 'git+https://github.com/ericjuta/omp-diataxis-jevify.git#v0.3.3'
 ```
 
 Add `--force` to replace an existing installation, or pass a local path to link a checkout. Other
