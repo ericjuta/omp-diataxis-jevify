@@ -69,6 +69,9 @@ class OmpPluginPackagingTests(unittest.TestCase):
         readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
         pins = set(re.findall(r"omp-diataxis-jevify\.git#(v[^'\s]+)", readme))
         self.assertEqual(pins, {f"v{version}"})
+        install = (REPO_ROOT / "docs" / "how-to" / "install-in-omp.md").read_text(encoding="utf-8")
+        install_pins = set(re.findall(r"omp-diataxis-jevify\.git#(v[^'\s]+)", install))
+        self.assertEqual(install_pins, {f"v{version}"})
         changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn(f"## [{version}]", changelog)
 

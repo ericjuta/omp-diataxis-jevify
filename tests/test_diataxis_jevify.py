@@ -151,6 +151,10 @@ class TestInventoryAndSignals(unittest.TestCase):
 
 
 class TestHostBinding(unittest.TestCase):
+    def test_namespace_mirror_exposes_documented_constants(self) -> None:
+        self.assertEqual(dj.dj.DEFAULT_SKIP_DIRS, dj.DEFAULT_SKIP_DIRS)
+        self.assertIs(dj.dj.jv, jv)
+
     def test_bind_host_gives_jevify_the_kernel_callables(self) -> None:
         # `%load` imports jevify as a module, so jv.run cannot see the kernel's judge_batch until
         # dj.bind_host copies it across; without this the first sweep fails with KeyError.

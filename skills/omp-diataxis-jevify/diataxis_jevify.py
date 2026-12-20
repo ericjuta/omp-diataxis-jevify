@@ -1066,6 +1066,7 @@ class dj:
     """Namespace mirror of module helpers alongside jevify's `jv` for interactive cells."""
 
     jv = jv
+    DEFAULT_SKIP_DIRS = DEFAULT_SKIP_DIRS
     COMPASS_TABLE = COMPASS_TABLE
     QUADRANTS = QUADRANTS
     ANTI_PATTERNS = ANTI_PATTERNS
