@@ -22,14 +22,15 @@ compares the two reference copies byte for byte. Changes belong upstream at
 
 ## Bump the version
 
-The version appears in three places that a test keeps in step:
+The version appears in four places that a test keeps in step:
 
 1. `package.json` `version`
 2. `skills/omp-diataxis-jevify/SKILL.md` front matter `metadata.version`
 3. the install pin in `README.md` (the `#vX.Y.Z` in the `omp plugin install` line)
+4. the install pin in `docs/how-to/install-in-omp.md`
 
 Also add a `CHANGELOG.md` entry with a `## [X.Y.Z]` heading. `tests/test_omp_plugin.py` fails if
-any of the four disagree.
+any of the five disagree.
 
 ## Commit, tag and push
 

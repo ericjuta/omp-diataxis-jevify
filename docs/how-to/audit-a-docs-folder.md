@@ -45,6 +45,8 @@ pilot_rows = await dj.jv.run(pilot_states, Q, intent="Diataxis pilot")
 print(dj.jv.pilot_check(pilot_rows, Q))
 ```
 
+The dict's `verdict` is one of:
+
 - `proceed` — the rubric fits the pilot. Run the rest.
 - `use_direct` — flag, band or catch-all rate is above 40%. Read the documents yourself or switch
   granularity instead of paying for a sweep.
@@ -52,7 +54,7 @@ print(dj.jv.pilot_check(pilot_rows, Q))
 
 ## Sweep the remaining units
 
-Build the manifest once from every unit, then submit only the states you have not already judged:
+Submit only the states you have not already judged, and build a manifest for that subset:
 
 ```python
 states = dj.jv.states(judge_units, dj.render_doc_state, report=report)

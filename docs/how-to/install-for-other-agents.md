@@ -46,6 +46,8 @@ checklists is usually faster than wiring a judge.
 
 ## Keep the vendored copy unmodified
 
-`skills/diataxis/` and `vendor/diataxis-agent-skill/` are a byte-for-byte copy of
-`keithpatton/diataxis-agent-skill` at commit `5b095a5e`. A test asserts the copies match. Send
-changes to the upstream repository rather than editing them here.
+`skills/diataxis/` holds the vendored skill copy from `keithpatton/diataxis-agent-skill` at commit
+`5b095a5e`; `vendor/diataxis-agent-skill/` holds its provenance files (`LICENSE`, `CITATION.cff`,
+`README.md`, `UPSTREAM.md`). The four references under `skills/omp-diataxis-jevify/references/`
+must stay byte-identical to `skills/diataxis/references/`; a test asserts that. Send changes to the
+upstream repository rather than editing them here.

@@ -134,11 +134,33 @@ dj.open_review_inbox(
     root=".", keys=["guide.md"],
 )
 asked = dj.jv.review_questions("/tmp/diataxis-practice/inbox", Q=Q, root=".", limit=5)
+print(asked["open"])
 ```
 
-You will see one open item. It is a finding, not permission: `grants_authority` stays false on
-every review record, so the next step — actually splitting the file — is a separate decision made
-with an explicit instruction.
+You will see one open item. Record your decision from the cited span:
+
+```python
+decisions = [
+    {
+        "item": item_id,
+        "fingerprint": binding["fingerprint"],
+        "view": binding["view"],
+        "verdict": "confirmed",  # or "overturned" / "unresolved"
+        "evidence": [binding["citation"]],
+        "note": "Read the source span; the guide mixes explanation and how-to.",
+    }
+    for item_id, binding in asked["bindings"].items()
+]
+dj.jv.adjudicate(
+    "/tmp/diataxis-practice/inbox", decisions,
+    Q=Q, reviewer={"kind": "human", "id": "you"}, root=".",
+)
+print(dj.jv.review_status("/tmp/diataxis-practice/inbox", Q=Q, root=".")["settled"])
+```
+
+The status prints `True` once every open item is decided. It is a finding, not permission:
+`grants_authority` stays false on every review record, so the next step — actually splitting the
+file — is a separate decision made with an explicit instruction.
 
 ## What you did
 

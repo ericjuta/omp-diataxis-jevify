@@ -114,7 +114,7 @@ entries do not match the review identity it was written under.
 | `dj.jv.adopt(source, states, Q, *, extraction=None)` | bind externally produced answers to the same states |
 | `dj.jv.remaining(states, prior_rows, Q)` | split into `(todo, reused)` so pilot rows are not paid for twice |
 | `dj.jv.sample(states, n=60, *, seed=None)` | a reproducible pilot subset |
-| `dj.jv.pilot_check(rows, Q, *, max_flag_rate=0.4, max_band_rate=0.4)` | `proceed`, `use_direct` or `too_small` |
+| `dj.jv.pilot_check(rows, Q, *, max_flag_rate=0.4, max_band_rate=0.4)` | returns a dict whose `verdict` is `proceed`, `use_direct` or `too_small` |
 | `dj.jv.flag(rows, rule=None, *, report=None)` | rows needing a source read: errors, incomplete coverage, truncation, unknown provenance |
 | `dj.jv.review_questions(path, *, Q, root=None, limit=5)` | `{bindings, open, questions, stale}` bundle of open items with binding fingerprints |
 | `dj.jv.adjudicate(path, decisions, *, Q, reviewer, root=None)` | append confirmed, overturned or unresolved decisions |
