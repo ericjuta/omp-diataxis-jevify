@@ -3,6 +3,22 @@
 All notable changes to this project are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.4] - 2026-12-20
+
+### Fixed
+
+- `%load skill://omp-diataxis-jevify/diataxis_jevify.py` now exposes `dj.DEFAULT_SKIP_DIRS` on the
+  `dj` namespace mirror, matching the documented helper API.
+- `docs/tutorial/first-audit.md` step 6 now prints the open review item and records a real
+  `jv.adjudicate` decision with the required `reviewer`, so the tutorial reaches its stated goal.
+- `docs/reference/helper.md` and `docs/how-to/audit-a-docs-folder.md` describe `jv.pilot_check` as
+  returning a dict whose `verdict` is `proceed`, `use_direct` or `too_small`, and describe the
+  subset manifest accurately.
+- `docs/how-to/install-for-other-agents.md` distinguishes the vendored skill copy under
+  `skills/diataxis/` from the provenance files under `vendor/diataxis-agent-skill/`.
+- `tests/test_omp_plugin.py` now also checks the install pin in
+  `docs/how-to/install-in-omp.md`.
+
 ## [0.3.3] - 2026-12-08
 
 ### Changed
@@ -127,6 +143,7 @@ All notable changes to this project are recorded here. Versions follow
   [keithpatton/diataxis-agent-skill](https://github.com/keithpatton/diataxis-agent-skill) at
   `5b095a5e`.
 
+[0.3.4]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/ericjuta/omp-diataxis-jevify/compare/v0.3.0...v0.3.1
